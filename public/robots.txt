@@ -1,0 +1,10 @@
+# Robots.txt for Personal Website
+
+User-agent: *
+Allow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml
+
+# 允许所有搜索引擎抓取
+Disallow: /admin/
+Disallow: /api/

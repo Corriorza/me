@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO -->
+    <meta name="description" content="AZ 的个人主页 — Python 数据分析、机器学习、深度学习、Spring Boot、Flutter、MySQL 全栈开发者" />
+    <meta name="keywords" content="Python 数据分析, 机器学习, 深度学习, Spring Boot, Flutter, MySQL, 全栈开发" />
+    <meta name="author" content="AZ" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- OpenGraph / 社交分享 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AZ 的个人主页" />
+    <meta property="og:description" content="Python 数据分析、机器学习、深度学习、Spring Boot、Flutter、MySQL 全栈开发者" />
+    <meta property="og:url" content="https://yourdomain.com" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:locale" content="zh_CN" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AZ 的个人主页" />
+    <meta name="twitter:description" content="Python 数据分析、机器学习、深度学习、Spring Boot、Flutter、MySQL 全栈开发者" />
+    <meta name="twitter:image" content="/og-image.png" />
+    
+    <!-- PWA -->
+    <meta name="theme-color" content="#e63946" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    
+    <script>
+      // 在首屏渲染前应用主题，避免暗色模式刷新时白屏闪烁（FOUC）
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var dark = saved ? saved === 'dark' : prefersDark
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (e) {}
+      })()
+    </script>
+    
+    <title>AZ 的个人主页</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
