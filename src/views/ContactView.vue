@@ -38,54 +38,65 @@ const services = [
   <section class="page">
     <h1>{{ t('contact.title') }}</h1>
 
-    <div class="card">
-      <form @submit.prevent="submit">
-        <div class="field">
-          <label for="name">{{ t('contact.nameLabel') }}</label>
-          <input id="name" v-model="name" type="text" :placeholder="t('contact.namePlaceholder')" />
-        </div>
-        <div class="field">
-          <label for="message">{{ t('contact.messageLabel') }}</label>
-          <textarea
-            id="message"
-            v-model="message"
-            rows="4"
-            :placeholder="t('contact.messagePlaceholder')"
-          ></textarea>
-        </div>
-        <button type="submit" class="btn">{{ t('contact.submit') }}</button>
-      </form>
+    <section class="section" data-no="01">
+      <h2 class="section__meta">
+        <span class="section-no">01</span>
+        <span>{{ t('contact.formHeading') }}</span>
+      </h2>
+      <div class="section__body" v-reveal>
+        <form @submit.prevent="submit">
+          <div class="field">
+            <label for="name">{{ t('contact.nameLabel') }}</label>
+            <input id="name" v-model="name" type="text" :placeholder="t('contact.namePlaceholder')" />
+          </div>
+          <div class="field">
+            <label for="message">{{ t('contact.messageLabel') }}</label>
+            <textarea
+              id="message"
+              v-model="message"
+              rows="4"
+              :placeholder="t('contact.messagePlaceholder')"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn">{{ t('contact.submit') }}</button>
+        </form>
 
-      <p class="muted" style="margin-top: 1.5rem;">
-        {{ t('contact.directEmail') }}
-        <a class="social-link" :href="'mailto:' + email">{{ email }}</a>
-      </p>
-      <p class="muted" style="margin-top: 1rem;">
-        {{ t('contact.channels') }}
-        <span v-for="(c, i) in channels" :key="c.name">
-          <a
-            class="social-link"
-            :href="c.url"
-            target="_blank"
-            rel="noopener noreferrer"
-          >{{ c.name }}</a>
-          <span v-if="i < channels.length - 1"> / </span>
-        </span>
-      </p>
-    </div>
+        <p class="muted" style="margin-top: 1.5rem;">
+          {{ t('contact.directEmail') }}
+          <a class="social-link" :href="'mailto:' + email">{{ email }}</a>
+        </p>
+        <p class="muted" style="margin-top: 1rem;">
+          {{ t('contact.channels') }}
+          <span v-for="(c, i) in channels" :key="c.name">
+            <a
+              class="social-link"
+              :href="c.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ c.name }}</a>
+            <span v-if="i < channels.length - 1"> / </span>
+          </span>
+        </p>
+      </div>
+    </section>
 
     <!-- 合作邀约 -->
-    <div class="card">
-      <h2>{{ t('contact.collabHeading') }}</h2>
-      <div class="services-grid">
-        <div v-for="s in services" :key="s.titleKey" class="service-card">
-          <h3>{{ t(s.titleKey) }}</h3>
-          <p class="muted">{{ t(s.descKey) }}</p>
+    <section class="section" data-no="02">
+      <h2 class="section__meta">
+        <span class="section-no">02</span>
+        <span>{{ t('contact.collabHeading') }}</span>
+      </h2>
+      <div class="section__body" v-reveal>
+        <div class="services-grid">
+          <div v-for="s in services" :key="s.titleKey" class="service-card">
+            <h3>{{ t(s.titleKey) }}</h3>
+            <p class="muted">{{ t(s.descKey) }}</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" @click="openCollab">{{ t('contact.collabCta') }}</button>
         </div>
       </div>
-      <div class="actions">
-        <button type="button" class="btn" @click="openCollab">{{ t('contact.collabCta') }}</button>
-      </div>
-    </div>
+    </section>
   </section>
 </template>

@@ -17,7 +17,7 @@
 - **中英双语**：vue-i18n，默认中文，导航栏一键切换并持久化
 - **路由懒加载**：`() => import(...)` 按需加载页面组件，首屏更快
 - **项目时间轴 + 详情页**：项目数据由 Pinia Store 管理，每条项目可进入详情页查看简介、标签与外链
-- **证书成就页**：独立页面，数据由 Store 管理，内容待补充
+- **技能页**：独立展示技能掌握度，含动画进度条
 - **联系与合作**：mailto 表单发送到 1147730081@qq.com，另有 Gitee / GitHub 渠道与合作邀约板块
 - **SEO / 社交分享**：OpenGraph、Twitter Card、sitemap.xml、robots.txt、og-image
 - **部署就绪**：阿里云服务器部署文档（Docker + Nginx）、GitHub Actions 自动部署
@@ -36,7 +36,7 @@
 | 首页 | 问候语、学习统计、社交链接 |
 | 关于我 | 学习旅程时间轴、技能掌握度 |
 | 项目 | 项目发展历程 + 项目详情页（含 Gitee 外链） |
-| 证书成就 | 证书与获奖记录（内容待补充） |
+| 技能 | 技能掌握度（进度条） |
 | 联系我 | 名字 + 留言，提交后唤起邮件客户端 |
 
 ## 目录结构
@@ -69,13 +69,12 @@
     ├── stores
     │   ├── theme.js                     # 主题 Store（localStorage 持久化）
     │   └── projects.js                  # 项目列表 Store
-    │   └── certificates.js              # 证书成就 Store
     └── views
         ├── HomeView.vue                 # 首页
         ├── AboutView.vue                # 关于我
         ├── ProjectsView.vue             # 项目
         ├── ProjectsDetailView.vue       # 项目详情
-        ├── CertificatesView.vue         # 证书成就
+        ├── SkillsView.vue               # 技能
         └── ContactView.vue              # 联系我（mailto 邮件表单）
 ```
 

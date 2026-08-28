@@ -11,31 +11,41 @@ const projectsStore = useProjectsStore()
   <section class="page">
     <h1>{{ t('projects.title') }}</h1>
 
-    <div class="card">
-      <h2>{{ t('projects.heading') }}</h2>
-      <div v-if="projectsStore.projects.length > 0" class="timeline">
-        <article v-for="project in projectsStore.projects" :key="project.id" class="timeline-item">
-          <div class="timeline-date">{{ project.date }}</div>
-          <div>
-            <h3>
-              <RouterLink
-                :to="{ name: 'project-detail', params: { id: project.id } }"
-                class="project-link"
-              >{{ project.title }} →</RouterLink>
-            </h3>
-            <p>{{ project.description }}</p>
+    <section class="section" data-no="01">
+      <h2 class="section__meta">
+        <span class="section-no">01</span>
+        <span>{{ t('projects.heading') }}</span>
+      </h2>
+      <div class="section__body">
+        <div v-if="projectsStore.projects.length > 0" class="timeline">
+          <article
+            v-for="project in projectsStore.projects"
+            :key="project.id"
+            v-reveal
+            class="timeline-item"
+          >
+            <div class="timeline-date">{{ project.date }}</div>
             <div>
-              <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
+              <h3>
+                <RouterLink
+                  :to="{ name: 'project-detail', params: { id: project.id } }"
+                  class="project-link"
+                >{{ project.title }} →</RouterLink>
+              </h3>
+              <p>{{ project.description }}</p>
+              <div>
+                <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
+              </div>
             </div>
-          </div>
-        </article>
-      </div>
+          </article>
+        </div>
 
-      <!-- 无项目时的空状态 -->
-      <div v-else class="empty">
-        <p class="eyebrow">{{ t('projects.emptyTitle') }}</p>
-        <p class="muted">{{ t('projects.emptyHint') }}</p>
+        <!-- 无项目时的空状态 -->
+        <div v-else class="empty">
+          <p class="eyebrow">{{ t('projects.emptyTitle') }}</p>
+          <p class="muted">{{ t('projects.emptyHint') }}</p>
+        </div>
       </div>
-    </div>
+    </section>
   </section>
 </template>

@@ -21,7 +21,7 @@ const project = computed(() =>
       <p class="timeline-date" style="margin-top: 2rem;">{{ project.date }}</p>
       <h1>{{ project.title }}</h1>
 
-      <div class="card">
+      <div v-reveal class="detail-body">
         <p>{{ project.description }}</p>
         <div>
           <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>

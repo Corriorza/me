@@ -27,9 +27,9 @@ const router = createRouter({
       component: () => import('@/views/ProjectsDetailView.vue'),
     },
     {
-      path: '/certificates',
-      name: 'certificates',
-      component: () => import('@/views/CertificatesView.vue'),
+      path: '/skills',
+      name: 'skills',
+      component: () => import('@/views/SkillsView.vue'),
     },
     {
       path: '/contact',
