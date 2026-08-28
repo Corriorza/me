@@ -32,16 +32,14 @@ const services = [
 
 // 页面导航卡片
 const pageLinks = [
-  { to: '/', titleKey: 'home.nav.home.title', descKey: 'home.nav.home.desc', wide: true },
   { to: '/about', titleKey: 'home.nav.about.title', descKey: 'home.nav.about.desc' },
   { to: '/projects', titleKey: 'home.nav.projects.title', descKey: 'home.nav.projects.desc' },
-  { to: '/skills', titleKey: 'home.nav.skills.title', descKey: 'home.nav.skills.desc' },
   { to: '/contact', titleKey: 'home.nav.contact.title', descKey: 'home.nav.contact.desc' },
 ]
 
 // 滚动字幕：中英交替关键词（固定内容，不随语言切换）
 const marqueeItems = [
-  'AZ',
+  'Corriorza',
   '全栈开发',
   'Vue 3',
   'Flutter',
@@ -56,7 +54,7 @@ const marqueeItems = [
 <template>
   <section class="page page--home">
     <!-- 超大背景水印字 -->
-    <div class="hero-mark" aria-hidden="true">AZ</div>
+    <div class="hero-mark" aria-hidden="true">C</div>
 
     <h1>{{ t('home.greetingLine', { greeting }) }} <span class="typing-cursor"></span></h1>
 
@@ -109,7 +107,6 @@ const marqueeItems = [
             :to="item.to"
             v-reveal
             class="page-nav__item"
-            :class="{ 'page-nav__item--wide': item.wide }"
           >
             <span class="page-nav__arrow">→</span>
             <div class="page-nav__title">{{ t(item.titleKey) }}</div>

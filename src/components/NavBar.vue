@@ -15,7 +15,7 @@ function toggleLocale() {
 
 <template>
   <header class="nav">
-    <RouterLink to="/" class="nav__brand">AZ</RouterLink>
+    <RouterLink to="/" class="nav__brand">Corriorza</RouterLink>
     <button
       class="nav__lang"
       type="button"
@@ -27,7 +27,7 @@ function toggleLocale() {
     <button
       class="nav__theme"
       type="button"
-      :aria-label="theme.isDark ? '切换到亮色' : '切换到暗色'"
+      :aria-label="theme.isDark ? t('nav.switchToLight') : t('nav.switchToDark')"
       @click="theme.toggle()"
     >
       {{ theme.isDark ? '☀️' : '🌙' }}

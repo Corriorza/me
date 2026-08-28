@@ -32,10 +32,10 @@ npm ci
 npm run build
 ```
 
-把 `dist/` 目录上传到服务器，例如 `/opt/az-page/dist`：
+把 `dist/` 目录上传到服务器，例如 `/opt/corriorza-page/dist`：
 
 ```bash
-scp -r dist user@服务器IP:/opt/az-page/dist
+scp -r dist user@服务器IP:/opt/corriorza-page/dist
 ```
 
 ## 4. 方式 A：Docker + Nginx（推荐）
@@ -43,9 +43,9 @@ scp -r dist user@服务器IP:/opt/az-page/dist
 项目根目录已自带 `Dockerfile` 和 `nginx.conf`，把整个仓库上传到服务器后：
 
 ```bash
-cd /opt/az-page
-sudo docker build -t az-page .
-sudo docker run -d --name az-page -p 80:80 -p 443:443 az-page
+cd /opt/corriorza-page
+sudo docker build -t corriorza-page .
+sudo docker run -d --name corriorza-page -p 80:80 -p 443:443 corriorza-page
 ```
 
 `nginx.conf` 已包含 SPA 路由回退、gzip 与静态资源缓存。
@@ -56,11 +56,11 @@ sudo docker run -d --name az-page -p 80:80 -p 443:443 az-page
 
 ```bash
 sudo apt install -y nginx
-sudo cp nginx.conf /etc/nginx/conf.d/az-page.conf
+sudo cp nginx.conf /etc/nginx/conf.d/corriorza-page.conf
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-并把 `nginx.conf` 中的 `root` 指向 `/opt/az-page/dist`。
+并把 `nginx.conf` 中的 `root` 指向 `/opt/corriorza-page/dist`。
 
 ## 6. HTTP 先上线
 
@@ -83,7 +83,7 @@ certbot 会自动改写 Nginx 配置并配置自动续期。也可以使用阿�
 
 ```bash
 npm run build
-scp -r dist user@服务器IP:/opt/az-page/dist
+scp -r dist user@服务器IP:/opt/corriorza-page/dist
 ```
 
-若使用 Docker：替换 `dist` 后 `sudo docker restart az-page` 即可（静态文件直接替换，无需重建镜像）。
+若使用 Docker：替换 `dist` 后 `sudo docker restart corriorza-page` 即可（静态文件直接替换，无需重建镜像）。

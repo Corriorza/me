@@ -10,7 +10,7 @@ const email = '1147730081@qq.com'
 
 // 没有后端，提交时通过 mailto 唤起邮件客户端发送
 function submit() {
-  const subject = encodeURIComponent(t('contact.mailSubject', { name: name.value || 'AZ' }))
+  const subject = encodeURIComponent(t('contact.mailSubject', { name: name.value || 'Corriorza' }))
   const body = encodeURIComponent(message.value)
   window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
 }

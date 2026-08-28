@@ -1,6 +1,8 @@
 export default {
   nav: {
     switchLang: '切换语言',
+    switchToLight: '切换到亮色',
+    switchToDark: '切换到暗色',
   },
   common: {
     back: '返回',
@@ -15,7 +17,7 @@ export default {
     greetingAfternoon: '下午好',
     greetingEvening: '晚上好',
     greetingLateNight: '夜深了',
-    greetingLine: '{greeting}，我是 AZ',
+    greetingLine: '{greeting}，我是 Corriorza',
     lead: '一名正在学习全栈开发的爱好者，正在构建个人成长轨迹。',
     statsLearningDays: '学习天数',
     statsStack: '技术栈',
@@ -28,17 +30,15 @@ export default {
     },
     navHeading: '页面导航',
     nav: {
-      home: { title: '首页', desc: '问候与学习统计' },
       about: { title: '关于我', desc: '学习旅程与技能掌握' },
       projects: { title: '项目', desc: '项目发展历程' },
-      skills: { title: '技能', desc: '技能掌握度' },
       contact: { title: '联系我', desc: '发送邮件与合作邀约' },
     },
   },
   about: {
     title: '关于我',
     introHeading: '个人简介',
-    introHello: '你好！我是 AZ',
+    introHello: '你好！我是 Corriorza',
     introLead: '正在系统性地学习全栈开发 + AI 技术链：',
     intro: {
       data: '数据分析',
@@ -89,10 +89,6 @@ export default {
     emptyHint: '项目数据将在这里展示',
     notFound: '没有找到这个项目',
     viewLink: '查看项目',
-  },
-  skills: {
-    title: '技能',
-    heading: '技能掌握度',
   },
   contact: {
     title: '联系我',

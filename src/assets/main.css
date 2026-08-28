@@ -15,7 +15,6 @@
   --accent: #e63946;
   --border: #e3e1da;
   --radius: 0;
-  --shadow: none;
   --font-sans: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
 }
@@ -580,7 +579,7 @@ code {
 /* 首页页面导航卡片 */
 .page-nav {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--border);
   border-left: 1px solid var(--border);
 }
@@ -611,10 +610,6 @@ code {
 .page-nav__item:hover .page-nav__title,
 .page-nav__item:hover .page-nav__arrow {
   color: var(--accent);
-}
-
-.page-nav__item--wide {
-  grid-column: 1 / -1;
 }
 
 .page-nav__arrow {
@@ -815,6 +810,10 @@ textarea:focus-visible {
 
   .page-enter-active,
   .page-leave-active {
+    transition: none;
+  }
+
+  .skill-bar__fill {
     transition: none;
   }
 }

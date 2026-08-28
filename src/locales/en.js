@@ -1,6 +1,8 @@
 export default {
   nav: {
     switchLang: 'Switch language',
+    switchToLight: 'Switch to light',
+    switchToDark: 'Switch to dark',
   },
   common: {
     back: 'Back',
@@ -15,7 +17,7 @@ export default {
     greetingAfternoon: 'Good afternoon',
     greetingEvening: 'Good evening',
     greetingLateNight: 'Late night',
-    greetingLine: "{greeting}, I'm AZ",
+    greetingLine: "{greeting}, I'm Corriorza",
     lead: 'A full-stack learner building a personal growth path.',
     statsLearningDays: 'Days learning',
     statsStack: 'Tech stack',
@@ -28,17 +30,15 @@ export default {
     },
     navHeading: 'Pages',
     nav: {
-      home: { title: 'Home', desc: 'Greeting & learning stats' },
       about: { title: 'About', desc: 'Learning journey & skills' },
       projects: { title: 'Projects', desc: 'Project timeline' },
-      skills: { title: 'Skills', desc: 'Skill proficiency' },
       contact: { title: 'Contact', desc: 'Email & collaboration' },
     },
   },
   about: {
     title: 'About',
     introHeading: 'Introduction',
-    introHello: "Hi! I'm AZ",
+    introHello: "Hi! I'm Corriorza",
     introLead: 'Systematically learning the full-stack + AI tech stack:',
     intro: {
       data: 'Data',
@@ -89,10 +89,6 @@ export default {
     emptyHint: 'Projects will be listed here',
     notFound: 'Project not found',
     viewLink: 'View project',
-  },
-  skills: {
-    title: 'Skills',
-    heading: 'Skill Proficiency',
   },
   contact: {
     title: 'Contact',

@@ -1,4 +1,4 @@
-# AZ 的个人主页
+# Corriorza 的个人主页
 
 [![Gitee](https://img.shields.io/badge/Gitee-仓库-blue)](https://gitee.com/Corriorza/me)
 
@@ -11,56 +11,70 @@
 - 克隆仓库：`git clone https://gitee.com/Corriorza/me.git`
 - 氢价预测研究项目：https://gitee.com/Corriorza/hydrogen-price-prediction
 
-## 功能特性
+## 功能清单
 
-- **亮/暗主题切换**：Pinia Store + localStorage 持久化，首屏渲染前应用主题，无闪烁（FOUC）
-- **中英双语**：vue-i18n，默认中文，导航栏一键切换并持久化
-- **路由懒加载**：`() => import(...)` 按需加载页面组件，首屏更快
-- **项目时间轴 + 详情页**：项目数据由 Pinia Store 管理，每条项目可进入详情页查看简介、标签与外链
-- **技能页**：独立展示技能掌握度，含动画进度条
-- **联系与合作**：mailto 表单发送到 1147730081@qq.com，另有 Gitee / GitHub 渠道与合作邀约板块
-- **SEO / 社交分享**：OpenGraph、Twitter Card、sitemap.xml、robots.txt、og-image
-- **部署就绪**：阿里云服务器部署文档（Docker + Nginx）、GitHub Actions 自动部署
+| # | 功能 | 说明 | 实现位置 |
+| --- | --- | --- | --- |
+| 1 | 多页面路由 | 首页 / 关于我 / 项目 / 项目详情 / 联系我，除首页外全部路由级懒加载 | `src/router/index.js` |
+| 2 | 亮/暗主题切换 | Pinia Store 管理，localStorage 持久化；`index.html` 内联脚本在首屏渲染前应用主题，无闪烁（FOUC） | `src/stores/theme.js`、`index.html` |
+| 3 | 中英双语 | vue-i18n（Composition API 模式），默认中文，导航栏一键切换并持久化，同步 `<html lang>` | `src/locales/`、`src/components/NavBar.vue` |
+| 4 | 项目时间轴 | 按 Store 数组顺序展示项目，含日期、简介、标签，标题可点进详情 | `src/views/ProjectsView.vue` |
+| 5 | 项目详情页 | 动态路由 `/projects/:id`，含 Gitee 外链与「项目不存在」空状态 | `src/views/ProjectsDetailView.vue` |
+| 6 | 项目数据管理 | Pinia Store 演示 state / getter（`featured`）/ action（`addProject`） | `src/stores/projects.js` |
+| 7 | 技能掌握度 | 「关于我」第 04 章的 6 条进度条，挂载后动画增长到实际值；偏好减少动效时直接显示最终值 | `src/views/AboutView.vue` |
+| 8 | 学习旅程与教育背景 | 个人简介、学校专业、两阶段学习时间轴 | `src/views/AboutView.vue` |
+| 9 | 联系与合作 | 无后端表单，提交时 `mailto:` 唤起邮件客户端；另有 Email / Gitee / GitHub 渠道与合作邀约 CTA | `src/views/ContactView.vue` |
+| 10 | 滚动入场动画 | 自定义 `v-reveal` 指令，基于 IntersectionObserver，尊重 `prefers-reduced-motion` | `src/directives/reveal.js` |
+| 11 | 首页视觉模块 | 超大背景水印字、按时段变化的问候语、滚动字幕、学习统计、服务预告、页内导航卡片 | `src/views/HomeView.vue` |
+| 12 | 页面切换过渡 | `<Transition name="page" mode="out-in">` 包裹 `RouterView` | `src/App.vue` |
+| 13 | SEO / 社交分享 | description/keywords、OpenGraph、Twitter Card、`sitemap.xml`、`robots.txt`、`og-image.png` | `index.html`、`public/` |
+| 14 | PWA 素材（未接入） | `theme-color`、`apple-mobile-web-app-*` meta 已写在 `index.html`；`public/manifest.json` 会随构建产物输出，但 `index.html` 未写 `<link rel="manifest">`，浏览器不会加载 | `index.html`、`public/manifest.json` |
+| 15 | 设计系统 | 瑞士极简编辑风：CSS 变量 + `.dark` 覆盖，无圆角、无阴影、细线分隔、等宽数字 | `src/assets/main.css` |
+| 16 | 部署就绪 | Docker 多阶段构建 + Nginx（SPA 回退、`/assets/` 长缓存、gzip）已配好；阿里云部署文档齐全。另有一份 GitHub Pages 的 workflow，但触发分支为 `main`，与当前 `master` 分支不一致，需调整后才会运行 | `Dockerfile`、`nginx.conf`、`.github/workflows/deploy-pages.yml`、`docs/deploy-aliyun.md` |
+| 17 | 滚动位置与兜底路由 | `scrollBehavior` 换页回顶部、前进/后退还原离开时的位置；`/skills` 旧链接重定向到 `/about`，未知路径兜底回首页而非白屏 | `src/router/index.js` |
 
 ## 技术栈
 
 - **Vue 3**：组合式 API + `<script setup>`，官方推荐写法
 - **Vue Router 4**：多页面路由 + 路由级懒加载
 - **Pinia 3**：状态管理，用主题切换和项目列表演示 state / getter / action
+- **vue-i18n 11**：中英双语文案（`legacy: false`，Composition API 模式）
 - **Vite**：开发服务器与生产构建
 
 ## 页面内容
 
-| 页面 | 内容 |
-| --- | --- |
-| 首页 | 问候语、学习统计、社交链接 |
-| 关于我 | 学习旅程时间轴、技能掌握度 |
-| 项目 | 项目发展历程 + 项目详情页（含 Gitee 外链） |
-| 技能 | 技能掌握度（进度条） |
-| 联系我 | 名字 + 留言，提交后唤起邮件客户端 |
+| 页面 | 路径 | 内容 |
+| --- | --- | --- |
+| 首页 | `/` | 时段问候语、学习统计、滚动字幕、服务预告、页内导航卡片 |
+| 关于我 | `/about` | 个人简介、教育背景、两阶段学习旅程时间轴、技能掌握度进度条 |
+| 项目 | `/projects` | 项目发展历程时间轴（含日期、简介、标签） |
+| 项目详情 | `/projects/:id` | 单项目详情、标签、Gitee 外链，找不到时显示空状态 |
+| 联系我 | `/contact` | 名字 + 留言，提交后唤起邮件客户端；渠道链接与合作邀约 |
 
 ## 目录结构
 
 ```text
 .
-├── .github/workflows/deploy-pages.yml   # GitHub Pages 自动部署
+├── .github/workflows/deploy-pages.yml   # GitHub Pages 部署（触发分支为 main）
 ├── Dockerfile                           # Docker 部署（Node 构建 + Nginx 托管）
 ├── nginx.conf                           # Nginx 配置（SPA 回退 + 缓存 + gzip）
 ├── docs/deploy-aliyun.md                # 阿里云服务器部署指南
 ├── index.html                           # HTML 入口（SEO/OG/PWA meta + 防 FOUC 脚本）
 ├── vite.config.js                       # Vite 配置（@ 别名、dev server）
 ├── package.json
+├── jsconfig.json                        # 编辑器识别 @/ 别名（仅 IDE 提示，不参与构建）
 ├── public
 │   ├── favicon.svg                      # 站点图标
 │   ├── og-image.png                     # 社交分享图
-│   ├── manifest.json                    # PWA manifest
+│   ├── manifest.json                    # PWA 清单（尚未在 index.html 中引用）
 │   ├── robots.txt
 │   └── sitemap.xml
 └── src
-    ├── main.js                          # 应用入口：注册 Pinia 和 Router
-    ├── App.vue                          # 根组件：导航 + 页面出口 + 页脚
+    ├── main.js                          # 应用入口：注册 Pinia / Router / i18n + v-reveal 指令
+    ├── App.vue                          # 根组件：NavBar + 带过渡的 RouterView + 页脚
     ├── assets/main.css                  # 全局样式（编辑风 + 亮/暗主题变量）
-    ├── components/NavBar.vue            # 顶部导航 + 主题切换按钮
+    ├── components/NavBar.vue            # 顶栏：品牌链接 + 语言切换 + 主题切换
+    ├── directives/reveal.js             # v-reveal 指令（IntersectionObserver 淡入）
     ├── locales                          # 中英文案（vue-i18n）
     │   ├── i18n.js
     │   ├── zh-CN.js
@@ -74,7 +88,6 @@
         ├── AboutView.vue                # 关于我
         ├── ProjectsView.vue             # 项目
         ├── ProjectsDetailView.vue       # 项目详情
-        ├── SkillsView.vue               # 技能
         └── ContactView.vue              # 联系我（mailto 邮件表单）
 ```
 
@@ -94,8 +107,8 @@ npm run dev      # 启动开发服务器
 1. `src/main.js`：应用从哪里开始，如何把 Pinia、Router 挂到 Vue 应用上。
 2. `src/router/index.js`：路由表怎么定义；`() => import(...)` 是懒加载，页面多时首屏更快。
 3. `src/stores/theme.js`：Pinia 的 state（`isDark`）、action（`toggle`），以及用 `watch` 把状态持久化到 localStorage。
-4. `src/stores/projects.js`：getter（`featured`）和 action（`addProject`），在控制台可以试 `projectsStore.addProject({...})`。
-5. `src/components/NavBar.vue`：`RouterLink` 导航 + `router-link-exact-active` 高亮当前页。
+4. `src/stores/projects.js`：getter（`featured`）和 action（`addProject`）作为 state/getter/action 的完整写法演示，目前没有任何组件调用它们，改动不会反映到页面上。
+5. `src/components/NavBar.vue`：sticky 顶栏只有品牌 `RouterLink`（指向 `/`）+ 语言切换 + 主题切换三个元素；页面跳转目前由首页的导航卡片承担，没有全站菜单，也没有 `router-link-active` 高亮样式。
 6. `src/assets/main.css`：CSS 变量实现瑞士极简编辑风与亮/暗主题，`html.dark` 由 theme store 控制。
 
 ## 构建产物
@@ -115,7 +128,11 @@ npm run preview   # 本地预览构建结果
 2. 仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
 3. 仓库已自带 `.github/workflows/deploy-pages.yml`，每次 push 到 `main` 会自动构建并部署。
 
-注意：如果你的页面地址是 `https://用户名.github.io/仓库名/` 这种子路径，需要把 `vite.config.js` 里注释掉的 `base` 取消注释，并改成你的仓库名。
+注意：
+
+- workflow 的触发分支写的是 `main`，而本仓库当前分支是 `master`，不改 `branches` 或分支名的话这个 workflow 不会被触发。
+- 如果你的页面地址是 `https://用户名.github.io/仓库名/` 这种子路径，需要把 `vite.config.js` 里注释掉的 `base` 取消注释，并改成你的仓库名。
+- GitHub Pages 不会自动做 SPA History 回退，直接访问 `/projects/1` 会 404，需要额外处理（例如复制 `index.html` 为 `404.html`）。
 
 ### 方案 B：Vercel / Netlify（免费，零配置）
 
@@ -136,13 +153,12 @@ docker run -d -p 8080:80 my-page
 
 ## 常见问题
 
-- **刷新子路由 404**：History 模式下，服务器需要把所有路径都回退到 `index.html`。本项目的 Nginx 和 GitHub Actions 方案已处理；Vercel / Netlify 自动处理。
+- **刷新子路由 404**：History 模式下，服务器需要把所有路径都回退到 `index.html`。本项目的 Nginx（`nginx.conf` 的 `try_files`）已处理，Vercel / Netlify 自动处理；GitHub Pages 不会自动回退，需自行添加 `404.html` 之类的方案。
 - **部署后图片/样式 404**：多半是部署在子路径但没有设置 `base`。
 - **Pinia 持久化**：本项目是手动读写 localStorage 演示原理；更复杂的项目可以了解 `pinia-plugin-persistedstate` 插件。
 
 ## 下一步练习建议
 
-- 增加动态路由（如 `/projects/:id`）并读取路由参数。
+- 把项目数据从硬编码改成 `fetch` 远端 JSON 或 Markdown，练习加载态与错误处理。
 - 用 store 保存表单数据，做本地留言板。
-- 用 `fetch` 请求一个公开 API，练习加载态与错误处理。
 - 接入 ESLint / 单元测试，把 CI 变成「代码检查 → 测试 → 部署」完整流水线。
