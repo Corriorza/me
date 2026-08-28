@@ -1,35 +1,27 @@
 <script setup>
+import { RouterLink } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useProjectsStore } from '@/stores/projects'
 
+const { t } = useI18n()
 const projectsStore = useProjectsStore()
 </script>
 
 <template>
   <section class="page">
-    <h1>我的项目</h1>
+    <h1>{{ t('projects.title') }}</h1>
 
     <div class="card">
-      <p class="eyebrow">项目数据来自 Pinia 的 projects Store</p>
-      <p class="muted">
-        在控制台执行 <code>projectsStore.addProject(...)</code> 可以动态添加。
-      </p>
-    </div>
-
-    <div class="card">
-      <h2>项目发展历程</h2>
+      <h2>{{ t('projects.heading') }}</h2>
       <div v-if="projectsStore.projects.length > 0" class="timeline">
         <article v-for="project in projectsStore.projects" :key="project.id" class="timeline-item">
           <div class="timeline-date">{{ project.date }}</div>
           <div>
             <h3>
-              <a
-                v-if="project.link"
-                :href="project.link"
-                target="_blank"
-                rel="noopener noreferrer"
+              <RouterLink
+                :to="{ name: 'project-detail', params: { id: project.id } }"
                 class="project-link"
-              >{{ project.title }} ↗</a>
-              <template v-else>{{ project.title }}</template>
+              >{{ project.title }} →</RouterLink>
             </h3>
             <p>{{ project.description }}</p>
             <div>
@@ -41,8 +33,8 @@ const projectsStore = useProjectsStore()
 
       <!-- 无项目时的空状态 -->
       <div v-else class="empty">
-        <p class="eyebrow">No projects yet</p>
-        <p class="muted">在控制台运行：<code>projectsStore.addProject({...})</code></p>
+        <p class="eyebrow">{{ t('projects.emptyTitle') }}</p>
+        <p class="muted">{{ t('projects.emptyHint') }}</p>
       </div>
     </div>
   </section>

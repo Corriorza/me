@@ -1,6 +1,9 @@
 <script setup>
 import { RouterView } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import NavBar from '@/components/NavBar.vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -10,7 +13,7 @@ import NavBar from '@/components/NavBar.vue'
       <RouterView />
     </main>
     <footer class="footer">
-      <p>© 2026 · 用 Vue 3 + Vue Router + Pinia 搭建</p>
+      <p>{{ t('footer.credit', { year: new Date().getFullYear() }) }}</p>
     </footer>
   </div>
 </template>

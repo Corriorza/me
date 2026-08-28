@@ -1,30 +1,29 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useThemeStore } from '@/stores/theme'
 
 const theme = useThemeStore()
+const { t, locale } = useI18n()
 
-const links = [
-  { to: '/', label: '首页' },
-  { to: '/about', label: '关于我' },
-  { to: '/projects', label: '项目' },
-  { to: '/contact', label: '联系我' },
-]
+function toggleLocale() {
+  locale.value = locale.value === 'en' ? 'zh-CN' : 'en'
+  localStorage.setItem('locale', locale.value)
+  document.documentElement.lang = locale.value === 'en' ? 'en' : 'zh-CN'
+}
 </script>
 
 <template>
   <header class="nav">
-    <RouterLink to="/" class="nav__brand">My Page</RouterLink>
-    <nav class="nav__links">
-      <RouterLink
-        v-for="link in links"
-        :key="link.to"
-        :to="link.to"
-        class="nav__link"
-      >
-        {{ link.label }}
-      </RouterLink>
-    </nav>
+    <RouterLink to="/" class="nav__brand">AZ</RouterLink>
+    <button
+      class="nav__lang"
+      type="button"
+      :aria-label="t('nav.switchLang')"
+      @click="toggleLocale"
+    >
+      {{ locale === 'en' ? '中' : 'EN' }}
+    </button>
     <button
       class="nav__theme"
       type="button"

@@ -6,6 +6,7 @@
 
 ## 相关链接
 
+- **站点域名**：https://qhj.asia
 - **源码仓库（Gitee）**：https://gitee.com/Corriorza/me
 - 克隆仓库：`git clone https://gitee.com/Corriorza/me.git`
 - 氢价预测研究项目：https://gitee.com/Corriorza/hydrogen-price-prediction
@@ -13,11 +14,13 @@
 ## 功能特性
 
 - **亮/暗主题切换**：Pinia Store + localStorage 持久化，首屏渲染前应用主题，无闪烁（FOUC）
+- **中英双语**：vue-i18n，默认中文，导航栏一键切换并持久化
 - **路由懒加载**：`() => import(...)` 按需加载页面组件，首屏更快
-- **项目时间轴**：项目数据由 Pinia Store 管理，支持在控制台执行 `projectsStore.addProject({...})` 动态添加
-- **联系表单**：通过 `mailto:` 唤起邮件客户端，发送到 1147730081@qq.com
+- **项目时间轴 + 详情页**：项目数据由 Pinia Store 管理，每条项目可进入详情页查看简介、标签与外链
+- **证书成就页**：独立页面，数据由 Store 管理，内容待补充
+- **联系与合作**：mailto 表单发送到 1147730081@qq.com，另有 Gitee / GitHub 渠道与合作邀约板块
 - **SEO / 社交分享**：OpenGraph、Twitter Card、sitemap.xml、robots.txt、og-image
-- **部署就绪**：GitHub Actions 自动部署、Docker + Nginx（SPA 回退 + gzip + 静态资源缓存）
+- **部署就绪**：阿里云服务器部署文档（Docker + Nginx）、GitHub Actions 自动部署
 
 ## 技术栈
 
@@ -32,7 +35,8 @@
 | --- | --- |
 | 首页 | 问候语、学习统计、社交链接 |
 | 关于我 | 学习旅程时间轴、技能掌握度 |
-| 项目 | 项目发展历程（氢价预测含 Gitee 外链） |
+| 项目 | 项目发展历程 + 项目详情页（含 Gitee 外链） |
+| 证书成就 | 证书与获奖记录（内容待补充） |
 | 联系我 | 名字 + 留言，提交后唤起邮件客户端 |
 
 ## 目录结构
@@ -42,6 +46,7 @@
 ├── .github/workflows/deploy-pages.yml   # GitHub Pages 自动部署
 ├── Dockerfile                           # Docker 部署（Node 构建 + Nginx 托管）
 ├── nginx.conf                           # Nginx 配置（SPA 回退 + 缓存 + gzip）
+├── docs/deploy-aliyun.md                # 阿里云服务器部署指南
 ├── index.html                           # HTML 入口（SEO/OG/PWA meta + 防 FOUC 脚本）
 ├── vite.config.js                       # Vite 配置（@ 别名、dev server）
 ├── package.json
@@ -56,14 +61,21 @@
     ├── App.vue                          # 根组件：导航 + 页面出口 + 页脚
     ├── assets/main.css                  # 全局样式（编辑风 + 亮/暗主题变量）
     ├── components/NavBar.vue            # 顶部导航 + 主题切换按钮
+    ├── locales                          # 中英文案（vue-i18n）
+    │   ├── i18n.js
+    │   ├── zh-CN.js
+    │   └── en.js
     ├── router/index.js                  # 路由表（含懒加载）
     ├── stores
     │   ├── theme.js                     # 主题 Store（localStorage 持久化）
     │   └── projects.js                  # 项目列表 Store
+    │   └── certificates.js              # 证书成就 Store
     └── views
         ├── HomeView.vue                 # 首页
         ├── AboutView.vue                # 关于我
         ├── ProjectsView.vue             # 项目
+        ├── ProjectsDetailView.vue       # 项目详情
+        ├── CertificatesView.vue         # 证书成就
         └── ContactView.vue              # 联系我（mailto 邮件表单）
 ```
 
@@ -114,7 +126,7 @@ npm run preview   # 本地预览构建结果
 
 ### 方案 C：自己的服务器（Docker + Nginx）
 
-服务器上安装 Docker 后：
+服务器上安装 Docker 后（完整步骤见 [docs/deploy-aliyun.md](docs/deploy-aliyun.md)，含 DNS 解析与 HTTPS 配置）：
 
 ```bash
 docker build -t my-page .

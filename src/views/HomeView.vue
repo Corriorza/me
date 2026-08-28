@@ -1,61 +1,80 @@
 <script setup>
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useThemeStore } from '@/stores/theme'
 
 const theme = useThemeStore()
+const { t } = useI18n()
 
 const hour = new Date().getHours()
-const greeting =
-  hour < 6 ? '夜深了' : hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
+const greetingKey =
+  hour < 6
+    ? 'home.greetingLateNight'
+    : hour < 12
+      ? 'home.greetingMorning'
+      : hour < 18
+        ? 'home.greetingAfternoon'
+        : 'home.greetingEvening'
+const greeting = computed(() => t(greetingKey))
 
-// 项目统计数据
+const themeLabel = computed(() =>
+  theme.isDark ? t('home.themeDark') : t('home.themeLight'),
+)
+
+// 学习统计
 const stats = [
-  { label: '学习天数', value: '600+' },
-  { label: '技术栈', value: '6+' }
+  { labelKey: 'home.statsLearningDays', value: '600+' },
+  { labelKey: 'home.statsStack', value: '6+' },
 ]
 
 // 社交链接
 const socialLinks = [
-  { name: 'GitHub', url: 'https://github.com' },
+  { name: 'GitHub', url: 'https://github.com/Corriorza' },
   { name: 'Email', url: 'mailto:1147730081@qq.com' },
-  { name: 'Twitter', url: 'https://twitter.com' }
+  { name: 'Gitee', url: 'https://gitee.com/Corriorza' },
+]
+
+// 服务预告
+const services = [
+  { titleKey: 'home.services.web.title', descKey: 'home.services.web.desc' },
+  { titleKey: 'home.services.flutter.title', descKey: 'home.services.flutter.desc' },
+  { titleKey: 'home.services.backend.title', descKey: 'home.services.backend.desc' },
+  { titleKey: 'home.services.ml.title', descKey: 'home.services.ml.desc' },
+]
+
+// 页面导航卡片
+const pageLinks = [
+  { to: '/', titleKey: 'home.nav.home.title', descKey: 'home.nav.home.desc', wide: true },
+  { to: '/about', titleKey: 'home.nav.about.title', descKey: 'home.nav.about.desc' },
+  { to: '/projects', titleKey: 'home.nav.projects.title', descKey: 'home.nav.projects.desc' },
+  { to: '/certificates', titleKey: 'home.nav.certificates.title', descKey: 'home.nav.certificates.desc' },
+  { to: '/contact', titleKey: 'home.nav.contact.title', descKey: 'home.nav.contact.desc' },
 ]
 </script>
 
 <template>
   <section class="page page--home">
-    <!-- 头像 -->
-    <div class="avatar">
-      <div class="avatar__inner">AZ</div>
-    </div>
+    <h1>{{ t('home.greetingLine', { greeting }) }} <span class="typing-cursor"></span></h1>
 
-    <!-- 打招呼（打字机效果） -->
-    <h1>{{ greeting }}，我是 AZ <span class="typing-cursor"></span></h1>
+    <p class="lead">{{ t('home.lead') }}</p>
 
-    <!-- 简介 -->
-    <p class="lead">
-      一名正在学习全栈开发的爱好者，正用
-      <strong>Python 数据分析</strong>、<strong>机器学习</strong>、
-      <strong>深度学习</strong>、<strong>Spring Boot</strong>、
-      <strong>Flutter</strong> 和 <strong>MySQL</strong> 构建个人成长轨迹。
-    </p>
-
-    <!-- 统计数据 -->
+    <!-- 学习统计 -->
     <div class="grid">
-      <article v-for="s in stats" :key="s.label" class="card">
+      <article v-for="s in stats" :key="s.labelKey" class="card">
         <div class="stat__value">{{ s.value }}</div>
-        <div class="eyebrow">{{ s.label }}</div>
+        <div class="eyebrow">{{ t(s.labelKey) }}</div>
       </article>
     </div>
 
     <p class="muted eyebrow" style="margin-top: 1.5rem;">
-      当前主题：{{ theme.isDark ? '暗色' : '亮色' }}，点右上角按钮切换
+      {{ t('home.themeLine', { theme: themeLabel }) }}
     </p>
 
     <!-- 行动按钮 -->
     <div class="actions">
-      <RouterLink to="/about" class="btn">关于我</RouterLink>
-      <RouterLink to="/projects" class="btn btn--ghost">查看项目</RouterLink>
+      <RouterLink to="/about" class="btn">{{ t('home.actionsAbout') }}</RouterLink>
+      <RouterLink to="/projects" class="btn btn--ghost">{{ t('home.actionsProjects') }}</RouterLink>
     </div>
 
     <!-- 社交链接 -->
@@ -71,6 +90,31 @@ const socialLinks = [
       >
         {{ link.name }}
       </a>
+    </div>
+
+    <!-- 服务预告 -->
+    <h2 class="page-nav__heading">{{ t('home.servicesHeading') }}</h2>
+    <div class="services-grid">
+      <div v-for="s in services" :key="s.titleKey" class="service-card">
+        <h3>{{ t(s.titleKey) }}</h3>
+        <p class="muted">{{ t(s.descKey) }}</p>
+      </div>
+    </div>
+
+    <!-- 页面导航卡片 -->
+    <h2 class="page-nav__heading">{{ t('home.navHeading') }}</h2>
+    <div class="page-nav">
+      <RouterLink
+        v-for="item in pageLinks"
+        :key="item.to"
+        :to="item.to"
+        class="page-nav__item"
+        :class="{ 'page-nav__item--wide': item.wide }"
+      >
+        <span class="page-nav__arrow">→</span>
+        <div class="page-nav__title">{{ t(item.titleKey) }}</div>
+        <div class="muted">{{ t(item.descKey) }}</div>
+      </RouterLink>
     </div>
   </section>
 </template>

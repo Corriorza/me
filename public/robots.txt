@@ -3,7 +3,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://qhj.asia/sitemap.xml
 
 # 允许所有搜索引擎抓取
 Disallow: /admin/

@@ -112,33 +112,8 @@ code {
   color: var(--accent);
 }
 
-.nav__links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.nav__link {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 0.875rem;
-  padding: 0.25rem 0;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s, border-bottom-color 0.15s;
-}
-
-.nav__link:hover {
-  color: var(--text);
-  border-bottom-color: var(--text);
-}
-
-.nav__link.router-link-exact-active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  font-weight: 600;
-}
-
+.nav__lang,
 .nav__theme {
-  margin-left: auto;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text);
@@ -149,6 +124,15 @@ code {
   transition: color 0.15s, border-color 0.15s;
 }
 
+.nav__theme {
+  margin-left: auto;
+}
+
+.nav__lang {
+  margin-right: 0.5rem;
+}
+
+.nav__lang:hover,
 .nav__theme:hover {
   color: var(--accent);
   border-color: var(--accent);
@@ -323,25 +307,6 @@ code {
   border-color: var(--accent);
 }
 
-/* 头像：方形字标 */
-.avatar {
-  width: 96px;
-  height: 96px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--text);
-  border-radius: var(--radius);
-  background: var(--surface);
-  margin-bottom: 2rem;
-}
-
-.avatar__inner {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--accent);
-}
-
 /* 时间轴：左日期列 + 右内容，细线分隔 */
 .timeline {
   margin-top: 1.5rem;
@@ -439,6 +404,99 @@ code {
   border-bottom-color: var(--accent);
 }
 
+/* 首页页面导航卡片 */
+.page-nav__heading {
+  margin-top: 3.5rem;
+}
+
+.page-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.page-nav__item {
+  display: block;
+  position: relative;
+  padding: 1.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color 0.15s;
+}
+
+.page-nav__item:hover {
+  background: var(--surface);
+}
+
+.page-nav__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4rem;
+  transition: color 0.15s;
+}
+
+.page-nav__item:hover .page-nav__title,
+.page-nav__item:hover .page-nav__arrow {
+  color: var(--accent);
+}
+
+.page-nav__item--wide {
+  grid-column: 1 / -1;
+}
+
+.page-nav__arrow {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.4rem;
+  font-size: 1.25rem;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+/* 服务/能力卡片 */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.service-card {
+  padding: 1.25rem 1.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.service-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.service-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* 返回链接 */
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  font-size: 0.875rem;
+  transition: color 0.15s, border-bottom-color 0.15s;
+}
+
+.back-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
 /* 空状态 */
 .empty {
   text-align: center;
@@ -489,13 +547,6 @@ code {
     padding: 1rem;
   }
 
-  .nav__links {
-    width: 100%;
-    order: 3;
-    justify-content: flex-start;
-    gap: 1rem;
-  }
-
   .actions {
     flex-direction: column;
     align-items: stretch;
@@ -523,5 +574,13 @@ code {
   .timeline-item {
     grid-template-columns: 1fr;
     gap: 0.25rem;
+  }
+
+  .page-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
   }
 }
