@@ -58,7 +58,7 @@ const marqueeItems = [
 
     <h1>{{ t('home.greetingLine', { greeting }) }} <span class="typing-cursor"></span></h1>
 
-    <p class="lead">{{ t('home.lead') }}</p>
+    <p class="lead">{{ t('home.lead') }}<br />{{ t('home.leadTools') }}</p>
 
     <!-- 学习统计 -->
     <div class="grid">
