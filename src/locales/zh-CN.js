@@ -82,6 +82,25 @@ export default {
       vue3: 'Vue 3',
     },
     skillsHeading: '技能掌握度',
+    clubsHeading: '社团经历',
+    clubs: {
+      member: {
+        period: '大一 · 2023–2024',
+        role: '部员',
+        desc: '加入经济管理学院爱心基金会，参与公益活动与志愿服务的组织执行。',
+      },
+      leader: {
+        period: '大二 · 2024–2025',
+        role: '实践部部长 · 基金会副部长',
+        desc: '担任实践部部长，负责实践部活动的策划与部门分工；作为部门负责人兼任基金会副部长，参与组织层面的协调工作。',
+      },
+    },
+    certificatesHeading: '荣誉证书',
+    certificates: {
+      cet4: 'CET-4 大学英语四级证书',
+      cet6: 'CET-6 大学英语六级证书',
+    },
+    imagePending: '图片待添加',
   },
   projects: {
     title: '我的项目',

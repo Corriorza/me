@@ -1,6 +1,9 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import MediaFrame from '@/components/MediaFrame.vue'
+import { clubs } from '@/data/clubs'
+import { certificates } from '@/data/certificates'
 
 const { t, tm } = useI18n()
 
@@ -118,6 +121,68 @@ onUnmounted(() => clearTimeout(timer))
           <div class="skill-bar__track">
             <div class="skill-bar__fill" :style="{ width: animatedLevels[index] + '%' }"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 社团经历：左侧时间段，右侧职务、描述与活动照 -->
+    <section class="section" data-no="05">
+      <h2 class="section__meta">
+        <span class="section-no">05</span>
+        <span>{{ t('about.clubsHeading') }}</span>
+      </h2>
+      <div class="section__body">
+        <div class="timeline">
+          <article v-for="club in clubs" :key="club.id" v-reveal class="timeline-item">
+            <div class="timeline-date">{{ t(club.periodKey) }}</div>
+            <div>
+              <h3>{{ t(club.roleKey) }}</h3>
+              <p>{{ t(club.descKey) }}</p>
+              <div
+                class="media-grid"
+                :class="{ 'media-grid--single': club.srcs.length === 1 }"
+              >
+                <MediaFrame
+                  v-for="(src, index) in club.srcs"
+                  :key="index"
+                  :src="src"
+                  :alt="t(club.roleKey)"
+                  :label="t(club.roleKey)"
+                />
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 荣誉证书：左侧证书名，右侧证书图 -->
+    <section class="section" data-no="06">
+      <h2 class="section__meta">
+        <span class="section-no">06</span>
+        <span>{{ t('about.certificatesHeading') }}</span>
+      </h2>
+      <div class="section__body">
+        <div class="timeline">
+          <article
+            v-for="cert in certificates"
+            :key="cert.id"
+            v-reveal
+            class="timeline-item"
+          >
+            <div class="timeline-date">{{ t(cert.nameKey) }}</div>
+            <div>
+              <div class="media-grid media-grid--single">
+                <MediaFrame
+                  v-for="(src, index) in cert.srcs"
+                  :key="index"
+                  :src="src"
+                  :alt="t(cert.nameKey)"
+                  :label="t(cert.nameKey)"
+                />
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

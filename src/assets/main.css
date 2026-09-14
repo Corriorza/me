@@ -482,6 +482,56 @@ code {
   margin: 0 0 0.75rem;
 }
 
+/* 图片框：有图时按原比例铺满宽度（不裁剪），缺图时显示虚线占位框 */
+.media-frame {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.media-frame--empty {
+  border-style: dashed;
+}
+
+.media-frame__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.media-frame__empty {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.media-frame__label {
+  font-size: 0.9rem;
+}
+
+.media-frame__hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 图片区：多图自动分两列，单图限宽避免证书图过高 */
+.media-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.media-grid--single {
+  grid-template-columns: minmax(0, 380px);
+}
+
 /* 技能条：细线 + 强调色填充 */
 .skill-bar {
   margin: 1.25rem 0;
@@ -768,6 +818,10 @@ textarea:focus-visible {
   }
 
   .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .media-grid--single {
     grid-template-columns: 1fr;
   }
 

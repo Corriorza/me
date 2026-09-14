@@ -32,6 +32,9 @@
 | 15 | 设计系统 | 瑞士极简编辑风：CSS 变量 + `.dark` 覆盖，无圆角、无阴影、细线分隔、等宽数字 | `src/assets/main.css` |
 | 16 | 部署就绪 | Docker 多阶段构建 + Nginx（SPA 回退、`/assets/` 长缓存、gzip）已配好；阿里云部署文档齐全。另有一份 GitHub Pages 的 workflow，但触发分支为 `main`，与当前 `master` 分支不一致，需调整后才会运行 | `Dockerfile`、`nginx.conf`、`.github/workflows/deploy-pages.yml`、`docs/deploy-aliyun.md` |
 | 17 | 滚动位置与兜底路由 | `scrollBehavior` 换页回顶部、前进/后退还原离开时的位置；`/skills` 旧链接重定向到 `/about`，未知路径兜底回首页而非白屏 | `src/router/index.js` |
+| 18 | 社团经历 | 「关于我」05 章时间轴：大一（部员）、大二（实践部部长 · 基金会副部长），每条可配多张活动照 | `src/views/AboutView.vue`、`src/data/clubs.js` |
+| 19 | 荣誉证书 | 「关于我」06 章横向条目：左侧证书名、右侧证书图，目前为 CET-4 / CET-6 | `src/views/AboutView.vue`、`src/data/certificates.js` |
+| 20 | 图片占位与懒加载 | `MediaFrame` 组件：图片缺失时显示虚线占位框（不出现破图），有图时按原比例展示并懒加载 | `src/components/MediaFrame.vue` |
 
 ## 技术栈
 
@@ -72,8 +75,16 @@
 └── src
     ├── main.js                          # 应用入口：注册 Pinia / Router / i18n + v-reveal 指令
     ├── App.vue                          # 根组件：NavBar + 带过渡的 RouterView + 页脚
-    ├── assets/main.css                  # 全局样式（编辑风 + 亮/暗主题变量）
-    ├── components/NavBar.vue            # 顶栏：品牌链接 + 语言切换 + 主题切换
+    ├── assets
+    │   ├── main.css                     # 全局样式（编辑风 + 亮/暗主题变量）
+    │   ├── clubs                        # 社团活动照（year1-*、year2-*、org-*）
+    │   └── certificates                 # 证书照片（cet4.jpg、cet6.jpg）
+    ├── components
+    │   ├── NavBar.vue                   # 顶栏：品牌链接 + 语言切换 + 主题切换
+    │   └── MediaFrame.vue               # 图片框：有图等比展示，缺图显示占位框
+    ├── data
+    │   ├── clubs.js                     # 社团经历清单（时间段/职务/描述 key + 图片文件名）
+    │   └── certificates.js              # 证书清单（名称 key + 图片文件名）
     ├── directives/reveal.js             # v-reveal 指令（IntersectionObserver 淡入）
     ├── locales                          # 中英文案（vue-i18n）
     │   ├── i18n.js
@@ -90,6 +101,28 @@
         ├── ProjectsDetailView.vue       # 项目详情
         └── ContactView.vue              # 联系我（mailto 邮件表单）
 ```
+
+## 如何添加社团活动照与证书图片
+
+「关于我」页的 05 社团经历、06 荣誉证书两章采用**清单约定式**管理图片：代码里已经写好条目，只要把图片按下面的文件名放进对应目录（支持 `.jpg` / `.jpeg` / `.png` / `.webp`），页面就会自动显示；没放图片的位置显示虚线占位框，不会出现破图。
+
+| 板块 | 目录 | 文件名 | 对应内容 |
+| --- | --- | --- | --- |
+| 社团经历 | `src/assets/clubs/` | `year1-sports-meet.jpg` | 大一 · 部员（院运会） |
+| 社团经历 | `src/assets/clubs/` | `year2-appointment-letter.jpg` | 大二 · 实践部部长（副部长聘书） |
+| 社团经历 | `src/assets/clubs/` | `org-training.jpg` | 大二 · 团学组织培训 |
+| 社团经历 | `src/assets/clubs/` | `org-annual-assessment.jpg` | 大二 · 团学组织年度考核 |
+| 荣誉证书 | `src/assets/certificates/` | `cet4.jpg` | CET-4 四级证书 |
+| 荣誉证书 | `src/assets/certificates/` | `cet6.jpg` | CET-6 六级证书 |
+
+注意事项：
+
+- 文件名必须完全一致（区分大小写），格式不同请改文件名而不是改扩展名以外的部分，例如统一用 `.jpg`。
+- 图片放在 `src/assets/` 下，会随构建打包并带上哈希文件名，天然获得长期缓存。
+- 一条经历可以配多张图：把文件名加进 `src/data/clubs.js` 里对应条目的 `files` 数组即可（多图自动排成两列）；调整某张图属于大一还是大二，只需在两条的 `files` 之间移动文件名。
+- 想新增一条经历或证书，改 `src/data/clubs.js` / `src/data/certificates.js` 里的清单即可；文案写在 `src/locales/zh-CN.js` 与 `src/locales/en.js`。
+- 上传前请自行压缩并打码（证书照片含姓名、准考证号等个人信息），建议单张宽边不超过 1600px、体积小于 500KB。
+- 图片放进目录后需要重新运行 `npm run dev` 或重新构建才会生效（清单在构建时扫描目录）。
 
 ## 本地运行
 

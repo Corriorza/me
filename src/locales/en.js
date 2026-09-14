@@ -82,6 +82,25 @@ export default {
       vue3: 'Vue 3',
     },
     skillsHeading: 'Skills',
+    clubsHeading: 'Club Experience',
+    clubs: {
+      member: {
+        period: 'Year 1 · 2023–2024',
+        role: 'Member',
+        desc: 'Joined the Love Foundation of the School of Economics and Management, helping run charity and volunteer activities.',
+      },
+      leader: {
+        period: 'Year 2 · 2024–2025',
+        role: 'Head of Practice Dept. · Vice Director',
+        desc: 'Led the Practice Department: planned its activities and assigned work across the team. As department head also served as vice director of the foundation, taking part in organization-level coordination.',
+      },
+    },
+    certificatesHeading: 'Certificates',
+    certificates: {
+      cet4: 'CET-4 Certificate',
+      cet6: 'CET-6 Certificate',
+    },
+    imagePending: 'Image coming soon',
   },
   projects: {
     title: 'Projects',
