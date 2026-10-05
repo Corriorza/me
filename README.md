@@ -63,6 +63,9 @@
 ├── Dockerfile                           # Docker 部署（Node 构建 + Nginx 托管）
 ├── nginx.conf                           # Nginx 配置（SPA 回退 + 缓存 + gzip）
 ├── docs/deploy-aliyun.md                # 阿里云服务器部署指南
+├── 部署上线说明.md                      # 阿里云部署上线操作手册（推荐先看）
+├── deploy.sh                            # 本地一键构建 + 上传到服务器
+├── docker-compose.yml                   # Docker Compose 部署配置
 ├── index.html                           # HTML 入口（SEO/OG/PWA meta + 防 FOUC 脚本）
 ├── vite.config.js                       # Vite 配置（@ 别名、dev server）
 ├── package.json
@@ -133,6 +136,8 @@ npm run preview   # 本地预览构建结果
 
 ## 部署方案（选一种即可）
 
+> 阿里云 ECS 的完整操作步骤（安全组、DNS、Nginx、Docker、备案、HTTPS、排错）见 [部署上线说明.md](部署上线说明.md)。
+
 ### 方案 A：GitHub Pages（免费，带自动部署）
 
 1. 把代码推送到 GitHub 仓库。
@@ -153,14 +158,18 @@ npm run preview   # 本地预览构建结果
 
 ### 方案 C：自己的服务器（Docker + Nginx）
 
-服务器上安装 Docker 后（完整步骤见 [docs/deploy-aliyun.md](docs/deploy-aliyun.md)，含 DNS 解析与 HTTPS 配置）：
+服务器上安装 Docker 后（完整步骤见 [部署上线说明.md](部署上线说明.md) 与 [docs/deploy-aliyun.md](docs/deploy-aliyun.md)）：
 
 ```bash
-docker build -t my-page .
-docker run -d -p 8080:80 my-page
+# 推荐：用仓库自带的 docker-compose.yml，一条命令完成构建与启动/更新
+docker compose up -d --build
+
+# 或手动
+docker build -t corriorza-page .
+docker run -d --name corriorza-page --restart unless-stopped -p 80:80 corriorza-page
 ```
 
-然后访问 `http://服务器IP:8080`。`nginx.conf` 已经配好 SPA 回退、静态资源缓存和 gzip。
+然后访问 `http://服务器IP`（若 80 端口已被占用，可把映射改成 `-p 8080:80`）。`nginx.conf` 已经配好 SPA 回退、静态资源缓存和 gzip。
 
 ## 常见问题
 

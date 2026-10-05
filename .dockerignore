@@ -15,3 +15,7 @@ reasonix.toml
 docs
 *.log
 .DS_Store
+
+# 部署辅助文件（镜像内不需要）
+docker-compose.yml
+deploy.sh

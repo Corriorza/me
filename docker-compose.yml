@@ -1,0 +1,20 @@
+# 阿里云 ECS 部署（Docker 方式）
+#
+# 首次部署：
+#   docker compose up -d --build
+# 更新：
+#   git pull && docker compose up -d --build
+# 查看日志：
+#   docker compose logs -f
+#
+# 说明：镜像内 Nginx 只监听 80。HTTPS 建议在宿主机做 TLS 终止后反代到 80，
+#       或参考《部署上线说明.md》第 5 节，为容器增加 443 与证书挂载。
+
+services:
+  web:
+    build: .
+    image: corriorza-page
+    container_name: corriorza-page
+    restart: unless-stopped
+    ports:
+      - "80:80"
