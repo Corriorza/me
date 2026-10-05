@@ -23,7 +23,7 @@ export default {
     greetingLateNight: 'Late night',
     greetingLine: "{greeting}, I'm Corriorza",
     lead: 'A full-stack learner,',
-    leadTools: 'building a personal growth path with codex + deepseek-V4-flash, reasonix + qwen3.8-flash.',
+    leadTools: 'building a personal growth path with code and AI.',
     statsLearningDays: 'Days learning',
     statsStack: 'Tech stack',
     servicesHeading: 'What I\'m learning',

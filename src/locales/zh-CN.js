@@ -23,7 +23,7 @@ export default {
     greetingLateNight: '夜深了',
     greetingLine: '{greeting}，我是 Corriorza',
     lead: '一名正在学习全栈开发的爱好者，',
-    leadTools: '正在用codex+deepseek-V4-flash，reasonix+qwen3.8-flash构建个人成长轨迹。',
+    leadTools: '正在用代码与 AI 技术构建自己的成长轨迹。',
     statsLearningDays: '学习天数',
     statsStack: '技术栈',
     servicesHeading: '我在学什么',
