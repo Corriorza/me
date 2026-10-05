@@ -3,6 +3,7 @@
   "short_name": "Corriorza",
   "description": "Python 数据分析、机器学习、深度学习、Spring Boot、Flutter、MySQL 全栈开发者",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#fafaf7",
   "theme_color": "#e63946",
@@ -12,7 +13,7 @@
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "categories": ["education", "technology"],

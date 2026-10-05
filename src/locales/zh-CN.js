@@ -1,4 +1,9 @@
 export default {
+  site: {
+    title: 'Corriorza 的个人主页',
+    description: 'Corriorza 的个人主页 — Python 数据分析、机器学习、深度学习、Spring Boot、Flutter、MySQL 全栈开发者',
+    keywords: 'Python 数据分析, 机器学习, 深度学习, Spring Boot, Flutter, MySQL, 全栈开发',
+  },
   nav: {
     switchLang: '切换语言',
     switchToLight: '切换到亮色',
@@ -7,7 +12,6 @@ export default {
   common: {
     back: '返回',
     viewProject: '查看项目',
-    notFound: '项目不存在',
   },
   footer: {
     credit: '© {year} · 用 Vue 3 + Vue Router + Pinia 搭建',
@@ -82,25 +86,6 @@ export default {
       vue3: 'Vue 3',
     },
     skillsHeading: '技能掌握度',
-    clubsHeading: '社团经历',
-    clubs: {
-      member: {
-        period: '大一 · 2023–2024',
-        role: '部员',
-        desc: '加入经济管理学院爱心基金会，参与公益活动与志愿服务的组织执行。',
-      },
-      leader: {
-        period: '大二 · 2024–2025',
-        role: '实践部部长 · 基金会副部长',
-        desc: '担任实践部部长，负责实践部活动的策划与部门分工；作为部门负责人兼任基金会副部长，参与组织层面的协调工作。',
-      },
-    },
-    certificatesHeading: '荣誉证书',
-    certificates: {
-      cet4: 'CET-4 大学英语四级证书',
-      cet6: 'CET-6 大学英语六级证书',
-    },
-    imagePending: '图片待添加',
   },
   projects: {
     title: '我的项目',
@@ -108,7 +93,6 @@ export default {
     emptyTitle: '暂无项目',
     emptyHint: '项目数据将在这里展示',
     notFound: '没有找到这个项目',
-    viewLink: '查看项目',
   },
   contact: {
     title: '联系我',

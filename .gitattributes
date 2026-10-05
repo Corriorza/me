@@ -1,0 +1,7 @@
+# 统一换行符为 LF，避免 Windows 下 CRLF/LF 反复转换
+* text=auto eol=lf
+
+# 二进制文件不做换行转换
+*.jpg binary
+*.jpeg binary
+*.png binary

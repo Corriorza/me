@@ -1,9 +1,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import MediaFrame from '@/components/MediaFrame.vue'
-import { clubs } from '@/data/clubs'
-import { certificates } from '@/data/certificates'
 
 const { t, tm } = useI18n()
 
@@ -34,17 +31,29 @@ const reduceMotion =
 
 const animatedLevels = ref(skills.map((s) => (reduceMotion ? s.level : 0)))
 
-let timer
+// 技能区块进入视口后再增长，滚动到该章节时才能真正看到动画
+const skillsSection = ref(null)
+let observer
 
 onMounted(() => {
   if (reduceMotion) return
-  timer = setTimeout(() => {
+  if (typeof IntersectionObserver === 'undefined') {
     animatedLevels.value = skills.map((s) => s.level)
-  }, 100)
+    return
+  }
+  observer = new IntersectionObserver(
+    (entries) => {
+      if (entries[0]?.isIntersecting) {
+        animatedLevels.value = skills.map((s) => s.level)
+        observer.disconnect()
+      }
+    },
+    { threshold: 0.3 },
+  )
+  if (skillsSection.value) observer.observe(skillsSection.value)
 })
 
-onUnmounted(() => clearTimeout(timer))
-
+onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
@@ -107,7 +116,7 @@ onUnmounted(() => clearTimeout(timer))
     </section>
 
     <!-- 技能掌握度 -->
-    <section class="section" data-no="04">
+    <section ref="skillsSection" class="section" data-no="04">
       <h2 class="section__meta">
         <span class="section-no">04</span>
         <span>{{ t('about.skillsHeading') }}</span>
@@ -121,68 +130,6 @@ onUnmounted(() => clearTimeout(timer))
           <div class="skill-bar__track">
             <div class="skill-bar__fill" :style="{ width: animatedLevels[index] + '%' }"></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 社团经历：左侧时间段，右侧职务、描述与活动照 -->
-    <section class="section" data-no="05">
-      <h2 class="section__meta">
-        <span class="section-no">05</span>
-        <span>{{ t('about.clubsHeading') }}</span>
-      </h2>
-      <div class="section__body">
-        <div class="timeline">
-          <article v-for="club in clubs" :key="club.id" v-reveal class="timeline-item">
-            <div class="timeline-date">{{ t(club.periodKey) }}</div>
-            <div>
-              <h3>{{ t(club.roleKey) }}</h3>
-              <p>{{ t(club.descKey) }}</p>
-              <div
-                class="media-grid"
-                :class="{ 'media-grid--single': club.srcs.length === 1 }"
-              >
-                <MediaFrame
-                  v-for="(src, index) in club.srcs"
-                  :key="index"
-                  :src="src"
-                  :alt="t(club.roleKey)"
-                  :label="t(club.roleKey)"
-                />
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 荣誉证书：左侧证书名，右侧证书图 -->
-    <section class="section" data-no="06">
-      <h2 class="section__meta">
-        <span class="section-no">06</span>
-        <span>{{ t('about.certificatesHeading') }}</span>
-      </h2>
-      <div class="section__body">
-        <div class="timeline">
-          <article
-            v-for="cert in certificates"
-            :key="cert.id"
-            v-reveal
-            class="timeline-item"
-          >
-            <div class="timeline-date">{{ t(cert.nameKey) }}</div>
-            <div>
-              <div class="media-grid media-grid--single">
-                <MediaFrame
-                  v-for="(src, index) in cert.srcs"
-                  :key="index"
-                  :src="src"
-                  :alt="t(cert.nameKey)"
-                  :label="t(cert.nameKey)"
-                />
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>

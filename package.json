@@ -2,7 +2,12 @@
   "name": "personal-page",
   "private": true,
   "version": "0.1.0",
+  "description": "Corriorza 的个人主页：Vue 3 + Vue Router + Pinia + vue-i18n + Vite",
+  "license": "AFL-3.0",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

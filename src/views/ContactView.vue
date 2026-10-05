@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { services } from '@/data/services'
 
 const { t } = useI18n()
 
@@ -10,6 +11,7 @@ const email = '1147730081@qq.com'
 
 // 没有后端，提交时通过 mailto 唤起邮件客户端发送
 function submit() {
+  if (!message.value.trim()) return
   const subject = encodeURIComponent(t('contact.mailSubject', { name: name.value || 'Corriorza' }))
   const body = encodeURIComponent(message.value)
   window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
@@ -24,13 +26,6 @@ const channels = [
   { name: 'Email', url: `mailto:${email}` },
   { name: 'Gitee', url: 'https://gitee.com/Corriorza' },
   { name: 'GitHub', url: 'https://github.com/Corriorza' },
-]
-
-const services = [
-  { titleKey: 'home.services.web.title', descKey: 'home.services.web.desc' },
-  { titleKey: 'home.services.flutter.title', descKey: 'home.services.flutter.desc' },
-  { titleKey: 'home.services.backend.title', descKey: 'home.services.backend.desc' },
-  { titleKey: 'home.services.ml.title', descKey: 'home.services.ml.desc' },
 ]
 </script>
 
@@ -55,6 +50,7 @@ const services = [
               id="message"
               v-model="message"
               rows="4"
+              required
               :placeholder="t('contact.messagePlaceholder')"
             ></textarea>
           </div>

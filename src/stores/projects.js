@@ -1,9 +1,8 @@
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
-// 项目列表 Store：演示 state + getter + action 的完整用法
+// 项目列表 Store：集中管理项目数据，供项目页与详情页读取
 export const useProjectsStore = defineStore('projects', () => {
-  // state
   const projects = ref([
     {
       id: 1,
@@ -31,19 +30,5 @@ export const useProjectsStore = defineStore('projects', () => {
     },
   ])
 
-  // getter：根据标签筛选，类似计算属性
-  const featured = computed(() =>
-    projects.value.filter((p) => p.tags.includes('Vue 3')),
-  )
-
-  // action：新增项目（未传 id 时自动分配，避免 key 冲突）
-  function addProject(project) {
-    const nextId = projects.value.reduce((max, p) => Math.max(max, p.id), 0) + 1
-    projects.value.push({
-      ...project,
-      id: project.id ?? nextId,
-    })
-  }
-
-  return { projects, featured, addProject }
+  return { projects }
 })

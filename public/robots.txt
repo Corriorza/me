@@ -4,7 +4,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://qhj.asia/sitemap.xml
-
-# 允许所有搜索引擎抓取
-Disallow: /admin/
-Disallow: /api/

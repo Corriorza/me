@@ -1,9 +1,30 @@
 <script setup>
+import { watch } from 'vue'
 import { RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import NavBar from '@/components/NavBar.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+// 语言切换时同步 <title> 与 SEO / 社交分享 meta，避免英文模式下仍是中文摘要
+function applyMeta() {
+  document.title = t('site.title')
+
+  const setMeta = (selector, content) => {
+    const el = document.querySelector(selector)
+    if (el) el.setAttribute('content', content)
+  }
+
+  setMeta('meta[name="description"]', t('site.description'))
+  setMeta('meta[name="keywords"]', t('site.keywords'))
+  setMeta('meta[property="og:title"]', t('site.title'))
+  setMeta('meta[property="og:description"]', t('site.description'))
+  setMeta('meta[property="og:locale"]', locale.value === 'en' ? 'en_US' : 'zh_CN')
+  setMeta('meta[name="twitter:title"]', t('site.title'))
+  setMeta('meta[name="twitter:description"]', t('site.description'))
+}
+
+watch(locale, applyMeta, { immediate: true })
 </script>
 
 <template>

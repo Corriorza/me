@@ -1,33 +1,38 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { services } from '@/data/services'
 
 const { t } = useI18n()
 
-const hour = new Date().getHours()
-const greetingKey =
-  hour < 6
+// 时段问候语：每分钟刷新一次，页面长时间打开也能跨时段更新
+const hour = ref(new Date().getHours())
+let hourTimer
+
+onMounted(() => {
+  hourTimer = setInterval(() => {
+    hour.value = new Date().getHours()
+  }, 60_000)
+})
+
+onUnmounted(() => clearInterval(hourTimer))
+
+const greetingKey = computed(() =>
+  hour.value < 6
     ? 'home.greetingLateNight'
-    : hour < 12
+    : hour.value < 12
       ? 'home.greetingMorning'
-      : hour < 18
+      : hour.value < 18
         ? 'home.greetingAfternoon'
-        : 'home.greetingEvening'
-const greeting = computed(() => t(greetingKey))
+        : 'home.greetingEvening',
+)
+const greeting = computed(() => t(greetingKey.value))
 
 // 学习统计
 const stats = [
   { labelKey: 'home.statsLearningDays', value: '600+' },
   { labelKey: 'home.statsStack', value: '6+' },
-]
-
-// 服务预告
-const services = [
-  { titleKey: 'home.services.web.title', descKey: 'home.services.web.desc' },
-  { titleKey: 'home.services.flutter.title', descKey: 'home.services.flutter.desc' },
-  { titleKey: 'home.services.backend.title', descKey: 'home.services.backend.desc' },
-  { titleKey: 'home.services.ml.title', descKey: 'home.services.ml.desc' },
 ]
 
 // 页面导航卡片
