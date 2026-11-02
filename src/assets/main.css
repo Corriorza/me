@@ -105,6 +105,22 @@ code {
   color: var(--accent);
 }
 
+/* ICP 备案号：保持原文大小写，不做大写转换 */
+.footer__icp {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  text-transform: none;
+}
+
+.footer__icp a {
+  color: var(--muted);
+  border-bottom: none;
+}
+
+.footer__icp a:hover {
+  color: var(--accent);
+}
+
 /* 导航栏 */
 .nav {
   display: flex;

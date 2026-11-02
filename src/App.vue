@@ -46,6 +46,10 @@ watch(locale, applyMeta, { immediate: true })
         <span aria-hidden="true">/</span>
         <a class="social-link" href="https://github.com/Corriorza" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
+      <!-- ICP 备案号：按工信部要求，必须在首页底部可见并链接到备案系统 -->
+      <p class="footer__icp">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蒙ICP备2026010054号-1</a>
+      </p>
     </footer>
   </div>
 </template>
