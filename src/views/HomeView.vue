@@ -1,123 +1,152 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { services } from '@/data/services'
+import { useProjectsStore } from '@/stores/projects'
+import { localize } from '@/utils/localize'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const projectsStore = useProjectsStore()
 
-// 时段问候语：每分钟刷新一次，页面长时间打开也能跨时段更新
-const hour = ref(new Date().getHours())
-let hourTimer
+const l = (value) => localize(value, locale.value)
+const featured = computed(() => projectsStore.projects.filter((project) => project.featured))
 
-onMounted(() => {
-  hourTimer = setInterval(() => {
-    hour.value = new Date().getHours()
-  }, 60_000)
-})
-
-onUnmounted(() => clearInterval(hourTimer))
-
-const greetingKey = computed(() =>
-  hour.value < 6
-    ? 'home.greetingLateNight'
-    : hour.value < 12
-      ? 'home.greetingMorning'
-      : hour.value < 18
-        ? 'home.greetingAfternoon'
-        : 'home.greetingEvening',
-)
-const greeting = computed(() => t(greetingKey.value))
-
-// 学习统计
-const stats = [
-  { labelKey: 'home.statsLearningDays', value: '600+' },
-  { labelKey: 'home.statsStack', value: '6+' },
-]
-
-// 页面导航卡片
-const pageLinks = [
-  { to: '/about', titleKey: 'home.nav.about.title', descKey: 'home.nav.about.desc' },
-  { to: '/projects', titleKey: 'home.nav.projects.title', descKey: 'home.nav.projects.desc' },
-  { to: '/contact', titleKey: 'home.nav.contact.title', descKey: 'home.nav.contact.desc' },
-]
-
-// 滚动字幕：中英交替关键词（固定内容，不随语言切换）
-const marqueeItems = [
-  'Corriorza',
-  '全栈开发',
-  'Vue 3',
-  'Flutter',
-  'Spring Boot',
-  'Python',
-  '数据分析',
-  'Machine Learning',
-  'MySQL',
+const methods = [
+  { no: '01', title: 'home.methodOneTitle', desc: 'home.methodOneDesc' },
+  { no: '02', title: 'home.methodTwoTitle', desc: 'home.methodTwoDesc' },
+  { no: '03', title: 'home.methodThreeTitle', desc: 'home.methodThreeDesc' },
 ]
 </script>
 
 <template>
   <section class="page page--home">
-    <!-- 超大背景水印字 -->
-    <div class="hero-mark" aria-hidden="true">C</div>
-
-    <h1>{{ t('home.greetingLine', { greeting }) }} <span class="typing-cursor"></span></h1>
-
-    <p class="lead">{{ t('home.lead') }}<br />{{ t('home.leadTools') }}</p>
-
-    <!-- 学习统计 -->
-    <div class="grid">
-      <article v-for="s in stats" :key="s.labelKey" v-reveal class="card">
-        <div class="stat__value">{{ s.value }}</div>
-        <div class="eyebrow">{{ t(s.labelKey) }}</div>
-      </article>
-    </div>
-
-    <!-- 滚动字幕条 -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <div v-for="g in 2" :key="g" class="marquee__group">
-          <span v-for="(item, i) in marqueeItems" :key="i">{{ item }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 服务预告 -->
-    <section class="section section--stacked" data-no="01">
-      <h2 class="section__heading">
-        <span class="section-no">01</span>
-        <span>{{ t('home.servicesHeading') }}</span>
-      </h2>
-      <div class="section__body">
-        <div class="services-grid">
-          <div v-for="s in services" :key="s.titleKey" v-reveal class="service-card">
-            <h3>{{ t(s.titleKey) }}</h3>
-            <p class="muted">{{ t(s.descKey) }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 页面导航卡片 -->
-    <section class="section section--stacked" data-no="02">
-      <h2 class="section__heading">
-        <span class="section-no">02</span>
-        <span>{{ t('home.navHeading') }}</span>
-      </h2>
-      <div class="section__body">
-        <div class="page-nav">
+    <div class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+        <h1>
+          <span class="hero__line">{{ t('home.headlineTop') }}</span>
+          <span class="hero__line">
+            {{ t('home.headlineMid') }}<em class="hero__accent">{{ t('home.headlineAccent') }}</em>{{ t('home.headlineTail') }}
+          </span>
+        </h1>
+        <p class="lead">{{ t('home.lead') }}</p>
+        <div class="actions">
           <RouterLink
-            v-for="item in pageLinks"
-            :key="item.to"
-            :to="item.to"
-            v-reveal
-            class="page-nav__item"
+            :to="{ name: 'project-detail', params: { id: 'hydrogen-price' } }"
+            class="btn"
           >
-            <span class="page-nav__arrow">→</span>
-            <div class="page-nav__title">{{ t(item.titleKey) }}</div>
-            <div class="muted">{{ t(item.descKey) }}</div>
+            {{ t('home.heroPrimary') }} <span aria-hidden="true">→</span>
+          </RouterLink>
+          <RouterLink to="/about" class="btn btn--ghost">
+            {{ t('home.heroSecondary') }}
           </RouterLink>
         </div>
+      </div>
+
+      <aside class="dossier" :aria-label="t('home.dossierLabel')">
+        <div class="dossier__top">
+          <span class="dossier__label">{{ t('home.dossierLabel') }}</span>
+          <span class="status-dot">{{ t('home.dossierStatus') }}</span>
+        </div>
+        <div class="dossier__identity">
+          <p class="dossier__name">{{ t('home.dossierName') }}</p>
+          <p class="dossier__sub">{{ t('home.dossierSub') }}</p>
+        </div>
+        <dl class="dossier__list">
+          <div>
+            <dt>{{ t('home.primaryLabel') }}</dt>
+            <dd>{{ t('home.primaryValue') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('home.secondaryLabel') }}</dt>
+            <dd>{{ t('home.secondaryValue') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('home.citiesLabel') }}</dt>
+            <dd>{{ t('home.citiesValue') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('home.educationLabel') }}</dt>
+            <dd>{{ t('home.educationValue') }}</dd>
+          </div>
+        </dl>
+        <p class="dossier__footer">
+          <span>{{ t('home.dossierFooter') }}</span>
+          <span aria-hidden="true">↗</span>
+        </p>
+      </aside>
+    </div>
+
+    <section class="home-section home-section--proof">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{{ t('home.proofEyebrow') }}</p>
+          <h2>{{ t('home.proofHeading') }}</h2>
+        </div>
+        <p class="section-head__intro">{{ t('home.proofIntro') }}</p>
+      </div>
+
+      <div class="proof-grid">
+        <RouterLink
+          v-for="project in featured"
+          :key="project.id"
+          :to="{ name: 'project-detail', params: { id: project.id } }"
+          class="proof-card"
+          v-reveal
+        >
+          <div class="proof-card__top">
+            <span class="proof-card__index">{{ project.number }} / {{ t(`projects.filters.${project.primaryTrack}`) }}</span>
+            <span class="proof-card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="proof-card__value">{{ l(project.proofValue) }}</div>
+          <div class="proof-card__label">{{ l(project.proofLabel) }}</div>
+          <div class="proof-card__body">
+            <h3>{{ l(project.shortTitle) }}</h3>
+            <p>{{ l(project.summary) }}</p>
+          </div>
+          <div class="proof-card__footer">
+            <div class="proof-card__tags">
+              <span v-for="tag in project.tags.slice(0, 3)" :key="tag" class="tag">{{ tag }}</span>
+            </div>
+            <span class="proof-card__more">{{ t('common.viewProject') }} <span aria-hidden="true">→</span></span>
+          </div>
+        </RouterLink>
+      </div>
+
+      <p class="proof-more">
+        <RouterLink to="/projects" class="text-link">{{ t('home.proofMore') }}</RouterLink>
+      </p>
+    </section>
+
+    <section class="home-section home-section--method">
+      <div class="method">
+        <div class="method__lead">
+          <p class="eyebrow">{{ t('home.methodEyebrow') }}</p>
+          <h2>{{ t('home.methodHeading') }}</h2>
+        </div>
+        <ol class="method__list">
+          <li v-for="item in methods" :key="item.no" class="method__item">
+            <span class="method__no">{{ item.no }}</span>
+            <h3>{{ t(item.title) }}</h3>
+            <p>{{ t(item.desc) }}</p>
+          </li>
+        </ol>
+      </div>
+      <p class="toolkit">
+        <span class="toolkit__label">{{ t('home.toolsLabel') }}</span>
+        <span class="toolkit__list">{{ t('home.toolsValue') }}</span>
+      </p>
+    </section>
+
+    <section class="contact-band">
+      <div>
+        <p class="eyebrow">{{ t('home.ctaEyebrow') }}</p>
+        <h2>{{ t('home.ctaHeading') }}</h2>
+        <p>{{ t('home.ctaText') }}</p>
+      </div>
+      <div class="actions contact-band__actions">
+        <RouterLink to="/contact" class="btn">{{ t('home.ctaPrimary') }}</RouterLink>
+        <RouterLink to="/projects" class="btn btn--ghost">{{ t('home.ctaSecondary') }}</RouterLink>
       </div>
     </section>
   </section>

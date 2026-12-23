@@ -12,23 +12,33 @@
   </url>
   <url>
     <loc>https://qhj.asia/projects</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://qhj.asia/projects/hydrogen-price</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://qhj.asia/projects/1</loc>
+    <loc>https://qhj.asia/projects/qhj-campus</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://qhj.asia/projects/lottery-mini-program</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://qhj.asia/projects/erp-cashflow</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://qhj.asia/projects/2</loc>
+    <loc>https://qhj.asia/projects/me-portfolio</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://qhj.asia/projects/3</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://qhj.asia/contact</loc>

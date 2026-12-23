@@ -1,51 +1,96 @@
 <script setup>
+import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useProjectsStore } from '@/stores/projects'
+import { localize } from '@/utils/localize'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const projectsStore = useProjectsStore()
+
+const l = (value) => localize(value, locale.value)
+const activeTrack = ref('all')
+const tracks = ['all', 'analysis', 'product', 'engineering']
+
+const filteredProjects = computed(() => {
+  if (activeTrack.value === 'all') return projectsStore.projects
+  return projectsStore.projects.filter((project) => project.tracks.includes(activeTrack.value))
+})
 </script>
 
 <template>
   <section class="page">
-    <h1>{{ t('projects.title') }}</h1>
+    <header class="page-head">
+      <p class="eyebrow">{{ t('projects.eyebrow') }}</p>
+      <h1>{{ t('projects.title') }}</h1>
+      <p class="page-head__deck">{{ t('projects.deck') }}</p>
+    </header>
 
-    <section class="section" data-no="01">
-      <h2 class="section__meta">
-        <span class="section-no">01</span>
-        <span>{{ t('projects.heading') }}</span>
-      </h2>
-      <div class="section__body">
-        <div v-if="projectsStore.projects.length > 0" class="timeline">
-          <article
-            v-for="project in projectsStore.projects"
-            :key="project.id"
-            v-reveal
-            class="timeline-item"
-          >
-            <div class="timeline-date">{{ project.date }}</div>
-            <div>
-              <h3>
-                <RouterLink
-                  :to="{ name: 'project-detail', params: { id: project.id } }"
-                  class="project-link"
-                >{{ project.title }} →</RouterLink>
-              </h3>
-              <p>{{ project.description }}</p>
-              <div>
-                <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- 无项目时的空状态 -->
-        <div v-else class="empty">
-          <p class="eyebrow">{{ t('projects.emptyTitle') }}</p>
-          <p class="muted">{{ t('projects.emptyHint') }}</p>
-        </div>
+    <div class="filter-bar">
+      <div class="filter-bar__buttons" role="group" :aria-label="t('projects.filtersLabel')">
+        <button
+          v-for="track in tracks"
+          :key="track"
+          type="button"
+          class="filter-btn"
+          :class="{ 'is-active': activeTrack === track }"
+          :aria-pressed="activeTrack === track"
+          @click="activeTrack = track"
+        >
+          {{ t(`projects.filters.${track}`) }}
+        </button>
       </div>
-    </section>
+      <p class="filter-bar__count" aria-live="polite">
+        {{ t('projects.count', { shown: filteredProjects.length, total: projectsStore.projects.length }) }}
+      </p>
+    </div>
+
+    <div v-if="filteredProjects.length" class="project-list">
+      <article
+        v-for="project in filteredProjects"
+        :key="project.id"
+        class="project-row"
+        v-reveal
+      >
+        <div class="project-row__num" aria-hidden="true">{{ project.number }}</div>
+        <div class="project-row__body">
+          <div class="project-row__meta">
+            <span class="project-row__track">{{ t(`projects.filters.${project.primaryTrack}`) }}</span>
+            <span>{{ l(project.date) }}</span>
+          </div>
+          <h2 class="project-row__title">
+            <RouterLink :to="{ name: 'project-detail', params: { id: project.id } }" class="project-link">
+              {{ l(project.title) }}
+            </RouterLink>
+          </h2>
+          <p class="project-row__summary">{{ l(project.summary) }}</p>
+          <dl class="project-row__facts">
+            <div>
+              <dt>{{ t('projects.roleLabel') }}</dt>
+              <dd>{{ l(project.role) }}</dd>
+            </div>
+            <div>
+              <dt>{{ t('projects.statusLabel') }}</dt>
+              <dd>{{ l(project.status) }}</dd>
+            </div>
+          </dl>
+          <div class="project-row__tags">
+            <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
+          </div>
+        </div>
+        <RouterLink
+          :to="{ name: 'project-detail', params: { id: project.id } }"
+          class="project-row__arrow"
+          :aria-label="`${t('common.viewProject')}: ${l(project.shortTitle)}`"
+        >
+          ↗
+        </RouterLink>
+      </article>
+    </div>
+
+    <div v-else class="empty">
+      <p class="eyebrow">{{ t('projects.emptyTitle') }}</p>
+      <p class="muted">{{ t('projects.emptyHint') }}</p>
+    </div>
   </section>
 </template>

@@ -1,25 +1,19 @@
 <script setup>
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { services } from '@/data/services'
 
-const { t } = useI18n()
+const { t, tm } = useI18n()
 
 const name = ref('')
 const message = ref('')
 const email = '1147730081@qq.com'
 
-// 没有后端，提交时通过 mailto 唤起邮件客户端发送
+// 无后端表单：提交时唤起邮件客户端，由访客确认后发送。
 function submit() {
   if (!message.value.trim()) return
-  const subject = encodeURIComponent(t('contact.mailSubject', { name: name.value || 'Corriorza' }))
+  const subject = encodeURIComponent(t('contact.mailSubject', { name: name.value || '访客' }))
   const body = encodeURIComponent(message.value)
   window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
-}
-
-function openCollab() {
-  const subject = encodeURIComponent(t('contact.collabSubject'))
-  window.location.href = `mailto:${email}?subject=${subject}`
 }
 
 const channels = [
@@ -30,69 +24,69 @@ const channels = [
 </script>
 
 <template>
-  <section class="page">
-    <h1>{{ t('contact.title') }}</h1>
+  <section class="page page--contact">
+    <header class="page-head">
+      <p class="eyebrow">{{ t('contact.eyebrow') }}</p>
+      <h1>{{ t('contact.title') }}</h1>
+      <p class="page-head__deck">{{ t('contact.deck') }}</p>
+    </header>
 
-    <section class="section" data-no="01">
-      <h2 class="section__meta">
-        <span class="section-no">01</span>
-        <span>{{ t('contact.formHeading') }}</span>
-      </h2>
-      <div class="section__body" v-reveal>
+    <div class="contact-layout">
+      <section class="contact-panel" v-reveal>
+        <h2>{{ t('contact.formHeading') }}</h2>
         <form @submit.prevent="submit">
           <div class="field">
             <label for="name">{{ t('contact.nameLabel') }}</label>
-            <input id="name" v-model="name" type="text" :placeholder="t('contact.namePlaceholder')" />
+            <input
+              id="name"
+              v-model="name"
+              type="text"
+              :placeholder="t('contact.namePlaceholder')"
+              autocomplete="name"
+            />
           </div>
           <div class="field">
             <label for="message">{{ t('contact.messageLabel') }}</label>
             <textarea
               id="message"
               v-model="message"
-              rows="4"
+              rows="6"
               required
               :placeholder="t('contact.messagePlaceholder')"
             ></textarea>
           </div>
-          <button type="submit" class="btn">{{ t('contact.submit') }}</button>
+          <p class="form-note">{{ t('contact.formNote') }}</p>
+          <button type="submit" class="btn">{{ t('contact.submit') }} <span aria-hidden="true">→</span></button>
         </form>
+      </section>
 
-        <p class="muted" style="margin-top: 1.5rem;">
-          {{ t('contact.directEmail') }}
-          <a class="social-link" :href="'mailto:' + email">{{ email }}</a>
-        </p>
-        <p class="muted" style="margin-top: 1rem;">
-          {{ t('contact.channels') }}
-          <span v-for="(c, i) in channels" :key="c.name">
-            <a
-              class="social-link"
-              :href="c.url"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ c.name }}</a>
-            <span v-if="i < channels.length - 1"> / </span>
-          </span>
-        </p>
-      </div>
-    </section>
-
-    <!-- 合作邀约 -->
-    <section class="section" data-no="02">
-      <h2 class="section__meta">
-        <span class="section-no">02</span>
-        <span>{{ t('contact.collabHeading') }}</span>
-      </h2>
-      <div class="section__body" v-reveal>
-        <div class="services-grid">
-          <div v-for="s in services" :key="s.titleKey" class="service-card">
-            <h3>{{ t(s.titleKey) }}</h3>
-            <p class="muted">{{ t(s.descKey) }}</p>
-          </div>
+      <aside class="contact-aside">
+        <div class="contact-block">
+          <p class="eyebrow">EMAIL</p>
+          <p class="contact-email">{{ t('contact.directEmail') }}</p>
+          <a class="contact-email__link" :href="`mailto:${email}`">{{ email }}</a>
         </div>
-        <div class="actions">
-          <button type="button" class="btn" @click="openCollab">{{ t('contact.collabCta') }}</button>
+        <div class="contact-block">
+          <h2>{{ t('contact.focusHeading') }}</h2>
+          <ul class="contact-focus">
+            <li v-for="item in tm('contact.focusItems')" :key="item">{{ item }}</li>
+          </ul>
         </div>
-      </div>
-    </section>
+        <div class="contact-block">
+          <p class="eyebrow">{{ t('contact.channels') }}</p>
+          <p class="contact-channels">
+            <template v-for="(channel, index) in channels" :key="channel.name">
+              <a
+                class="social-link"
+                :href="channel.url"
+                :target="channel.url.startsWith('mailto:') ? undefined : '_blank'"
+                :rel="channel.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
+              >{{ channel.name }}</a>
+              <span v-if="index < channels.length - 1" class="contact-channels__sep" aria-hidden="true">/</span>
+            </template>
+          </p>
+        </div>
+      </aside>
+    </div>
   </section>
 </template>

@@ -1,12 +1,12 @@
 {
-  "name": "Corriorza 的个人主页",
-  "short_name": "Corriorza",
-  "description": "Python 数据分析、机器学习、深度学习、Spring Boot、Flutter、MySQL 全栈开发者",
+  "name": "安泽｜商业分析 × 产品运营｜求职作品集",
+  "short_name": "安泽 · 作品集",
+  "description": "安泽的求职作品集：商业分析、BI 实施与产品运营方向的项目案例。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#fafaf7",
-  "theme_color": "#e63946",
+  "theme_color": "#c83728",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -16,7 +16,7 @@
       "purpose": "any"
     }
   ],
-  "categories": ["education", "technology"],
+  "categories": ["business", "education", "productivity"],
   "lang": "zh-CN",
   "dir": "ltr"
 }
