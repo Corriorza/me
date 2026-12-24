@@ -842,8 +842,8 @@ export const projects = [
       en: 'Personal project / Vue 3 web application',
     },
     status: {
-      zh: '求职版 · 持续迭代',
-      en: 'Job-seeking edition · ongoing',
+      zh: '已上线 · 持续迭代',
+      en: 'Live · ongoing',
     },
     tags: ['Vue 3', 'Vite', 'Pinia', 'vue-i18n'],
     metrics: [
@@ -852,6 +852,10 @@ export const projects = [
       { value: '2', label: { zh: '种主题模式', en: 'theme modes' } },
     ],
     links: [
+      {
+        label: { zh: '访问线上站点', en: 'Visit live site' },
+        url: 'https://qhj.asia',
+      },
       {
         label: { zh: '查看源码（Gitee）', en: 'Source on Gitee' },
         url: 'https://gitee.com/Corriorza/me',
@@ -905,8 +909,8 @@ export const projects = [
         title: { zh: '下一步', en: 'Next step' },
         paragraphs: [
           {
-            zh: '在 qhj.asia 完成部署与访问验证后，各案例已补上界面截图与实验输出图，后续还会补上简历 PDF，并根据真实投递反馈调整案例顺序和文案。尚未发生的访问量、转化率或其他运营数据不会出现在这里。',
-            en: 'After deployment and access checks on qhj.asia, interface captures and experiment outputs have been added to the cases, and a resume PDF will follow. Case order and copy will be refined based on real applications. Visitor, conversion and other operating metrics will not appear here until they exist.',
+            zh: '站点已在 https://qhj.asia 部署上线并启用 HTTPS，各案例已补上界面截图与实验输出图；后续还会补上简历 PDF，并根据真实投递反馈调整案例顺序和文案。尚未发生的访问量、转化率或其他运营数据不会出现在这里。',
+            en: 'The site is live at https://qhj.asia with HTTPS enabled, and interface captures and experiment outputs have been added to the cases. A resume PDF will follow, and case order and copy will be refined based on real applications. Visitor, conversion and other operating metrics will not appear here until they exist.',
           },
         ],
       },

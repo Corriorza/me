@@ -6,7 +6,7 @@
 
 ## 相关链接
 
-- 站点域名：https://qhj.asia （待完成本次改版的部署验证）
+- 站点域名：https://qhj.asia （已部署上线，HTTPS 已启用）
 - 源码仓库（Gitee）：https://gitee.com/Corriorza/me
 - 克隆仓库：`git clone https://gitee.com/Corriorza/me.git`
 
@@ -27,7 +27,7 @@
 - **响应式布局**：桌面三列证据卡在移动端转为纵向阅读；顶部导航在窄屏重排。
 - **无障碍细节**：键盘焦点可见、导航 `aria-current`、筛选按钮 `aria-pressed`、尊重 `prefers-reduced-motion`。
 - **SEO / PWA 基础**：动态标题与描述、OpenGraph、Twitter Card、`sitemap.xml`、`robots.txt`、`manifest.json`。
-- **部署配置**：保留 Dockerfile、Nginx（SPA 回退、缓存、gzip）、docker-compose 与部署说明。
+- **部署与上线**：已部署至 https://qhj.asia（阿里云 ECS + 宿主机 Nginx，SPA 回退、静态资源缓存、gzip、Let's Encrypt HTTPS 与 HTTP 自动跳转）；仓库保留 Dockerfile、docker-compose 与部署说明。
 
 ## 五个案例与事实口径
 
@@ -39,7 +39,7 @@
 | `qhj-campus` | 青航迹 QHJ | 校园内容引流 → 社团 / 商家入驻；产品 UI、前后端架构、业务逻辑 | AI 辅助实现，不是手写全栈；客户端多数页面仍为本地 mock，三端未完整联调，未正式上线 |
 | `lottery-mini-program` | 抽奖营销小程序 | 实际业务需求；前端 UI 设计与功能开发；已上线 | 协作项目；没有可公开的用户数、核销量或转化率，不编造运营数字 |
 | `erp-cashflow` | ERP 沙盘现金流原型 | 业务规则拆解、功能定义、AI 协作迭代；把“利润 ≠ 现金”做成可演示工具 | 课程作品、AI 辅助实现；回归是样本内校准，不作为手写 Python 或算法能力证明 |
-| `me-portfolio` | me 求职作品集 | 信息架构与前端实现；用证据替代自评 | 不虚构访问量、转化率或上线状态 |
+| `me-portfolio` | me 求职作品集 | 信息架构与前端实现；用证据替代自评；已部署上线至 https://qhj.asia | 不虚构访问量、转化率或运营数据 |
 
 ### 新增或修改项目
 
@@ -89,11 +89,10 @@ npm run build     # 生成 dist/
 npm run preview   # 本地预览构建产物
 ```
 
-部署参考：[部署上线说明](部署上线说明.md) 与 [docs/deploy-aliyun.md](docs/deploy-aliyun.md)。
+部署参考：[部署上线说明](部署上线说明.md) 与 [docs/deploy-aliyun.md](docs/deploy-aliyun.md)。当前线上为宿主机 Nginx 方式，更新时在 Git Bash 执行 `bash deploy.sh root@39.96.166.16` 即可重新构建并上传 `dist/`。
 
 ## 下一步
 
-- 将本次改版部署到 `qhj.asia`，验证 HTTPS、子路由刷新、移动端访问和社交分享信息；
 - 简历定稿后，在 `public/` 放置单页 PDF 并在首页与导航加入下载入口；
 - 抽奖小程序如已获商家授权，可补充脱敏的真实界面截图；
 - QHJ 先收窄一条完整业务链路并完成联调后，再更新项目阶段与主页证据。

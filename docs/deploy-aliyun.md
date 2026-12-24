@@ -2,6 +2,8 @@
 
 本指南用于把站点部署到阿里云服务器，并绑定自定义域名 qhj.asia。
 
+> **当前线上状态（2026-12-24）**：实际采用下文的 **方式 B（宿主机 Nginx）** 部署，并已用 `certbot --nginx` 启用 HTTPS；`qhj.asia` 与 `www.qhj.asia` 解析、80/443 安全组均已配置并验证通过。线上环境细节与更新流程见仓库根目录 [`部署上线说明.md`](../部署上线说明.md)。
+
 站点是 SPA（History 路由），服务器需要把未知路径回退到 `index.html`；仓库自带的 `nginx.conf` 已经配好 `try_files` 回退、gzip 与 `/assets/` 缓存。
 
 ## 1. 环境准备
@@ -85,7 +87,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## 6. 验证 HTTP
 
-部署后访问 `http://qhj.asia` 就能看到站点（此阶段只有 HTTP）。
+部署后访问 `http://qhj.asia` 就能看到站点；进一步启用 HTTPS 见第 7 节（当前线上已完成）。
 
 ## 7. 后续补充 HTTPS
 
