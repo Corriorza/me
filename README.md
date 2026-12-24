@@ -1,4 +1,4 @@
-# 安泽 · 求职作品集（me）
+# Corriorza · 求职作品集（me）
 
 一个基于 **Vue 3 + Vue Router + Pinia + vue-i18n + Vite** 的个人求职作品集。
 

@@ -1,9 +1,9 @@
 export default {
   site: {
-    title: '安泽｜商业分析 × 产品运营｜2027 届作品集',
+    title: 'Corriorza｜商业分析 × 产品运营｜2027 届作品集',
     description:
-      '安泽的求职作品集：聚焦商业分析、业务分析、BI 实施与产品运营，展示氢价时间序列研究、QHJ 校园平台产品实践、上线抽奖小程序与 ERP 课程作品。',
-    keywords: '安泽, 商业分析, 业务分析, BI 实施, 产品运营, 数据分析, 时间序列, 作品集, 2027 届',
+      'Corriorza 的求职作品集：聚焦商业分析、业务分析、BI 实施与产品运营，展示氢价时间序列研究、QHJ 校园平台产品实践、上线抽奖小程序与 ERP 课程作品。',
+    keywords: 'Corriorza, 商业分析, 业务分析, BI 实施, 产品运营, 数据分析, 时间序列, 作品集, 2027 届',
   },
   nav: {
     home: '首页',
@@ -23,7 +23,7 @@ export default {
     close: '关闭',
   },
   footer: {
-    credit: '© {year} 安泽 · 商业分析 × 产品运营',
+    credit: '© {year} Corriorza · 商业分析 × 产品运营',
   },
   home: {
     eyebrow: '求职作品集 · 2027 届',
@@ -31,13 +31,13 @@ export default {
     headlineMid: '做成',
     headlineAccent: '可验证',
     headlineTail: '的方案。',
-    lead: '我是安泽，中国矿业大学电子商务专业 2027 届本科生。聚焦商业分析、业务分析与产品运营：用数据和结构化思考理解问题，用原型把方案推进到可演示。',
+    lead: '我是 Corriorza，中国矿业大学电子商务专业 2027 届本科生。聚焦商业分析、业务分析与产品运营：用数据和结构化思考理解问题，用原型把方案推进到可演示。',
     heroPrimary: '查看代表案例',
     heroSecondary: '了解我的能力',
     dossierLabel: 'CANDIDATE DOSSIER / 2027',
     dossierStatus: '求职中',
-    dossierName: '安泽',
-    dossierSub: 'AN ZE · 电子商务 · 本科',
+    dossierName: 'Corriorza',
+    dossierSub: 'AZ · 电子商务 · 本科',
     primaryLabel: '主投方向',
     primaryValue: '商业分析 / 业务分析 / BI 实施',
     secondaryLabel: '备选方向',
@@ -94,7 +94,7 @@ export default {
   about: {
     eyebrow: 'ABOUT / 关于我',
     title: '能力不是自评，是做成过什么。',
-    deck: '安泽，中国矿业大学经济管理学院电子商务专业 2027 届本科生。关注数据如何支持业务判断，也关注产品如何让不同角色愿意参与。',
+    deck: 'Corriorza，中国矿业大学经济管理学院电子商务专业 2027 届本科生。关注数据如何支持业务判断，也关注产品如何让不同角色愿意参与。',
     focusEyebrow: 'DIRECTION / 求职方向',
     focusHeading: '两个相邻方向，同一套底层能力。',
     primaryLabel: '主投',

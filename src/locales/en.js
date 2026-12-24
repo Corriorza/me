@@ -1,10 +1,10 @@
 export default {
   site: {
-    title: 'An Ze · Business Analysis × Product Operations · Class of 2027',
+    title: 'Corriorza · Business Analysis × Product Operations · Class of 2027',
     description:
-      'Job-seeking portfolio of An Ze, focused on business analysis, BI implementation and product operations: hydrogen price forecasting research, the QHJ campus platform, a live lottery mini-program and an ERP course prototype.',
+      'Job-seeking portfolio of Corriorza, focused on business analysis, BI implementation and product operations: hydrogen price forecasting research, the QHJ campus platform, a live lottery mini-program and an ERP course prototype.',
     keywords:
-      'An Ze, business analysis, business analyst, BI implementation, product operations, data analysis, time series, portfolio, class of 2027',
+      'Corriorza, business analysis, business analyst, BI implementation, product operations, data analysis, time series, portfolio, class of 2027',
   },
   nav: {
     home: 'Home',
@@ -24,7 +24,7 @@ export default {
     close: 'Close',
   },
   footer: {
-    credit: '© {year} An Ze · Business Analysis × Product Operations',
+    credit: '© {year} Corriorza · Business Analysis × Product Operations',
   },
   home: {
     eyebrow: 'JOB-SEEKING PORTFOLIO · CLASS OF 2027',
@@ -32,13 +32,13 @@ export default {
     headlineMid: 'into ',
     headlineAccent: 'testable',
     headlineTail: ' solutions.',
-    lead: 'I am An Ze, a 2027 e-commerce undergraduate at China University of Mining and Technology. I focus on business analysis and product operations: using data and structured thinking to understand a problem, then building a prototype that makes the answer tangible.',
+    lead: 'I am Corriorza, a 2027 e-commerce undergraduate at China University of Mining and Technology. I focus on business analysis and product operations: using data and structured thinking to understand a problem, then building a prototype that makes the answer tangible.',
     heroPrimary: 'View selected work',
     heroSecondary: 'See how I work',
     dossierLabel: 'CANDIDATE DOSSIER / 2027',
     dossierStatus: 'Open to work',
-    dossierName: 'An Ze',
-    dossierSub: '安泽 · E-COMMERCE · BACHELOR',
+    dossierName: 'Corriorza',
+    dossierSub: 'AZ · E-COMMERCE · BACHELOR',
     primaryLabel: 'Primary track',
     primaryValue: 'Business Analysis / BI Implementation',
     secondaryLabel: 'Secondary track',
@@ -95,7 +95,7 @@ export default {
   about: {
     eyebrow: 'ABOUT / 关于我',
     title: 'Capability is what I have made, not a self-score.',
-    deck: 'An Ze is a 2027 e-commerce undergraduate at the School of Economics and Management, China University of Mining and Technology. I care about how data supports business judgement, and how a product gives different participants a reason to take part.',
+    deck: 'Corriorza is a 2027 e-commerce undergraduate at the School of Economics and Management, China University of Mining and Technology. I care about how data supports business judgement, and how a product gives different participants a reason to take part.',
     focusEyebrow: 'DIRECTION / 求职方向',
     focusHeading: 'Two adjacent tracks, one shared foundation.',
     primaryLabel: 'Primary',
