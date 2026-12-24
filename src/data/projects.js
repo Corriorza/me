@@ -11,6 +11,7 @@ export const projects = [
     tracks: ['analysis'],
     primaryTrack: 'analysis',
     featured: true,
+    cover: ['hydrogen/production-fit', 'hydrogen/consumption-fit'],
     date: { zh: '2025.10 — 至今', en: 'Oct 2025 — Present' },
     title: {
       zh: '氢价预测：让模型理解市场结构的变化',
@@ -65,8 +66,8 @@ export const projects = [
         title: { zh: '问题与数据', en: 'Question and data' },
         paragraphs: [
           {
-            zh: '研究对象是中国氢价的生产侧与消费侧周度序列。现有实验记录覆盖 2021-09-03 至 2025-11-26，共 221 个样本点。',
-            en: 'The study examines weekly hydrogen price series on both the production and consumption sides. The current experiment records cover 3 September 2021 to 26 November 2025, with 221 weekly observations.',
+            zh: '研究对象是氢界官网的生产侧与消费侧周度序列公开数据。现有实验记录覆盖 2021‑09‑03 至 2025‑11‑26，共 221 个样本点。',
+            en: 'The study examines public weekly hydrogen price series on the production and consumption sides, sourced from the official 氢界 website. The current experiment records cover 3 September 2021 to 26 November 2025, with 221 weekly observations.',
           },
           {
             zh: '这类价格序列并不像平稳的随机波动。均值漂移和结构性突变，会让“历史规律”在新的市场阶段失效。因此工作重点不是再堆一个更复杂的模型，而是先让模型识别：市场处在什么状态。',
@@ -97,9 +98,34 @@ export const projects = [
             en: 'Run production and consumption baselines, ablations on buffering, merging and hybrid allocation, plus robustness checks such as Diebold–Mariano tests.',
           },
         ],
+        figures: [
+          {
+            media: 'hydrogen/change-points',
+            caption: {
+              zh: 'PELT 变点检测结果（生产侧训练集）：原始序列、体制标签随时间的划分与一阶差分序列',
+              en: 'PELT change-point detection on the production training set: raw series, regime labels over time and the differenced series',
+            },
+            alt: {
+              zh: '三联图：上方为氢价训练序列与变点虚线，中间为四个体制标签随时间的分布，下方为一阶差分序列与变点位置',
+              en: 'Three stacked panels: hydrogen price training series with change-point lines, four regime labels over time, and the differenced series with change points',
+            },
+          },
+          {
+            media: 'hydrogen/regime-weights',
+            caption: {
+              zh: '各体制下基学习器（SVR / ARIMA / Huber / Holt-Winters）的权重分布：不同体制给出的组合明显不同',
+              en: 'Base-learner weights (SVR, ARIMA, Huber, Holt-Winters) by regime: the blend differs markedly across regimes',
+            },
+            alt: {
+              zh: '分组柱状图：四个体制下四种基学习器的权重，体制2、3中 ARIMA 与 Holt-Winters 权重显著更高',
+              en: 'Grouped bar chart of four base-learner weights per regime; ARIMA and Holt-Winters dominate in regimes 2 and 3',
+            },
+          },
+        ],
       },
       {
         no: '03',
+        layout: 'stacked-side',
         title: {
           zh: '实验结果，和它没有证明的事',
           en: 'Results, and what they do not prove',
@@ -127,12 +153,50 @@ export const projects = [
             { label: 'PELT-Stacking', value: 0.0747, display: '0.0747', highlight: true },
             { label: 'ARIMA', value: 0.0793, display: '0.0793' },
             { label: 'Holt-Winters', value: 0.0793, display: '0.0793' },
+            { label: { zh: '标准 Stacking', en: 'Standard Stacking' }, value: 0.0916, display: '0.0916' },
+            { label: { zh: '简单加权平均', en: 'Simple weighted average' }, value: 0.1575, display: '0.1575' },
+            { label: 'SVR', value: 0.1618, display: '0.1618' },
           ],
           note: {
             zh: '消费侧：PELT-Stacking 0.2465 vs. Holt-Winters 0.2466，基本持平。',
             en: 'Consumption side: PELT-Stacking 0.2465 vs. Holt-Winters 0.2466 — essentially tied.',
           },
         },
+        figures: [
+          {
+            media: 'hydrogen/production-fit',
+            caption: {
+              zh: '生产侧完整样本期：序列与预测、误差分布、训练集与测试集散点（图内为 notebook 四舍五入数值：测试 RMSE 0.075、R² 0.929）',
+              en: 'Production side over the full sample: series and forecasts, error distributions, train and test scatter (rounded notebook values: test RMSE 0.075, R² 0.929)',
+            },
+            alt: {
+              zh: '四联图：完整序列与预测、误差直方图、训练集与测试集的预测值对实际值散点图',
+              en: 'Four panels: full series and forecasts, error histograms, and predicted-versus-actual scatter plots for train and test sets',
+            },
+          },
+          {
+            media: 'hydrogen/production-test',
+            caption: {
+              zh: '生产侧测试集 45 个点的实际值与 PELT-Stacking 预测对比',
+              en: 'Production test set (45 points): actual values versus PELT-Stacking forecasts',
+            },
+            alt: {
+              zh: '折线图：测试集实际值（蓝色实线）与 PELT-Stacking 预测值（红色虚线），预测在两次台阶式下跌处存在滞后',
+              en: 'Line chart of test-set actual values (blue) versus PELT-Stacking forecasts (red dashed); forecasts lag at two step declines',
+            },
+          },
+          {
+            media: 'hydrogen/consumption-fit',
+            caption: {
+              zh: '消费侧对照组：测试集 RMSE 0.247、R² 0.921，与 Holt-Winters 基本持平——收益依赖市场侧别',
+              en: 'Consumption-side comparison: test RMSE 0.247, R² 0.921, essentially tied with Holt-Winters — gains depend on the side of the market',
+            },
+            alt: {
+              zh: '四联图：消费侧完整序列与预测、误差直方图、训练集与测试集散点图',
+              en: 'Four panels for the consumption side: full series and forecasts, error histograms and train/test scatter plots',
+            },
+          },
+        ],
       },
     ],
   },
@@ -142,6 +206,7 @@ export const projects = [
     tracks: ['product'],
     primaryTrack: 'product',
     featured: true,
+    cover: 'qhj/feed',
     date: { zh: '2025.12 — 2026.10', en: 'Dec 2025 — Oct 2026' },
     title: {
       zh: '青航迹 QHJ：用校园内容，连接社团与商家',
@@ -199,6 +264,7 @@ export const projects = [
     sections: [
       {
         no: '01',
+        layout: 'stacked',
         title: { zh: '业务判断：先有注意力，再有入驻', en: 'The bet: attention first, onboarding second' },
         paragraphs: [
           {
@@ -244,9 +310,32 @@ export const projects = [
             },
           },
         ],
+        figures: [
+          {
+            items: [
+              {
+                media: 'qhj/feed',
+                label: { zh: '内容首页 · 内容获客', en: 'Feed · content acquisition' },
+              },
+              {
+                media: 'qhj/books',
+                label: { zh: '图书交易页 · 闲置内容', en: 'Book marketplace · idle items' },
+              },
+              {
+                media: 'qhj/event',
+                label: { zh: '活动详情页 · 社团供给', en: 'Event detail · club supply' },
+              },
+            ],
+            caption: {
+              zh: 'Flutter 客户端界面原型：内容瀑布流、闲置交易与社团活动详情（本地 mock 数据）',
+              en: 'Flutter client UI prototype: content feed, second-hand books and club event detail (local mock data)',
+            },
+          },
+        ],
       },
       {
         no: '02',
+        layout: 'stacked',
         title: { zh: '我的职责', en: 'What I owned' },
         paragraphs: [
           {
@@ -261,6 +350,7 @@ export const projects = [
       },
       {
         no: '03',
+        layout: 'stacked',
         title: { zh: '系统拆解', en: 'How the system is put together' },
         paragraphs: [
           {
@@ -272,9 +362,28 @@ export const projects = [
             en: 'The backend includes a Spring Boot + MyBatis-Plus monolith and an exploratory Spring Cloud microservice version. They show that system boundaries were defined; they do not mean every module is integrated and stable.',
           },
         ],
+        figures: [
+          {
+            items: [
+              {
+                media: 'qhj/map',
+                label: { zh: '校内地图 · 地点与安全区域', en: 'Campus map · places and safe zones' },
+              },
+              {
+                media: 'qhj/profile',
+                label: { zh: '个人主页 · 评价与内容沉淀', en: 'Profile · reviews and posts' },
+              },
+            ],
+            caption: {
+              zh: '地图域与用户主页原型界面：对应 17 个客户端业务域中的地图、交易点与个人中心（本地 mock 数据）',
+              en: 'Campus-map and profile prototype screens, corresponding to the map, trading-point and personal-centre domains among the 17 client domains (local mock data)',
+            },
+          },
+        ],
       },
       {
         no: '04',
+        layout: 'stacked-side',
         title: { zh: '做到哪，没做到哪', en: 'Current stage and next step' },
         paragraphs: [
           {
@@ -286,6 +395,20 @@ export const projects = [
             en: 'It is therefore best presented as product design and architecture practice, not as a launched platform. The next step is to narrow the scope to one testable journey: student browses content → opens a club or merchant page → signs up or enquires; club or merchant applies to join → admin reviews.',
           },
         ],
+        figures: [
+          {
+            items: [
+              {
+                media: 'qhj/ambassador',
+                label: { zh: '校园大使申请页', en: 'Campus ambassador application' },
+              },
+            ],
+            caption: {
+              zh: '入驻 / 申请链路的原型页面：对应下一步要收窄验证的“提交入驻 → 后台审核”主链路（本地 mock 数据）',
+              en: 'A prototype screen from the apply-to-join journey, corresponding to the "apply → admin review" path to be validated next (local mock data)',
+            },
+          },
+        ],
       },
     ],
   },
@@ -295,6 +418,7 @@ export const projects = [
     tracks: ['product', 'engineering'],
     primaryTrack: 'product',
     featured: true,
+    cover: 'lottery/wheel',
     date: { zh: '2025 — 2026', en: '2025 — 2026' },
     title: {
       zh: '抽奖营销小程序：把一次促销做成可用的工具',
@@ -349,44 +473,128 @@ export const projects = [
     sections: [
       {
         no: '01',
+        layout: 'stacked',
         title: { zh: '场景与需求', en: 'The context' },
         paragraphs: [
           {
             zh: '项目来自舍友家庭的美容美业门店。商家需要比纸面登记更轻量的方式做到店抽奖与活动触达，顾客则需要一眼看懂、愿意参与的界面。',
             en: 'The project came from my roommate\'s family beauty business. The store needed a lighter way to run in-store draws and campaign outreach; customers needed an interface they could understand at a glance and would want to join.',
           },
+          {
+            zh: '门店的促销通常是阶段性的：节日活动、到店礼或老客回馈。纸面登记难核对、难统计，也不方便后续跟进；而微信小程序扫码或点开分享卡片就能参与，不需要下载安装，对到店顾客的打扰也最小。',
+            en: 'In-store promotions tend to be episodic: holiday campaigns, walk-in gifts or regulars\' rewards. Paper logs are hard to verify or count and awkward to follow up on; a WeChat mini-program, opened by scanning a code or tapping a shared card, needs no installation and adds the least friction for customers in the store.',
+          },
+          {
+            zh: '因此需求从一开始就不只是“一个转盘”：顾客要能顺利参与并看到中奖记录，商家要能自己配置奖品与概率、查看中奖记录，平台侧还要能管理多家门店。这也是后来把入口拆成顾客端、商家端与平台管理端的原因。',
+            en: 'So the requirement was never just "a lucky wheel". Customers needed to take part smoothly and see their winning records; the merchant needed to configure prizes and probabilities and review winning records; the platform side needed to manage multiple stores. That is why the app was split into three entry points: customer, merchant and platform admin.',
+          },
         ],
       },
       {
         no: '02',
+        layout: 'stacked-side',
         title: { zh: '我负责的部分', en: 'What I owned' },
         paragraphs: [
           {
             zh: '我负责前端 UI 设计与功能开发，把活动规则转成顾客能理解的轮盘、按钮与结果反馈，并参与抽奖、中奖记录、商家奖品与核销等流程的页面和交互实现。',
             en: 'I was responsible for front-end UI design and feature development. I translated campaign rules into a wheel, buttons and result feedback that customers could understand, and worked on pages and interactions for drawing, winning records, prize management and redemption.',
           },
+          {
+            zh: '顾客端的重点是“看懂”和“敢点”：页面先展示门店标识与剩余次数，转盘按奖品分成扇区，中心按钮在可抽、抽奖中、已用完三种状态间切换；抽中后弹出结果层，非空奖带彩屑效果，“谢谢参与”也会给出明确反馈。首次参与只需填写会员昵称，之后再进入会自动带入，中奖记录同步展示在页面下方。',
+            en: 'On the customer side the priority was clarity and confidence: the page opens with the store logo and remaining draws, the wheel is split into prize sectors, and the centre button switches between ready, drawing and used-up states. A result opens an overlay with confetti for prizes and a clear response for "thanks for participating". First-time participants only enter a member nickname, which is remembered on later visits, with winning records listed below.',
+          },
+          {
+            zh: '商家端的重点是把活动配置做得不需要培训：在“奖品区”添加或编辑奖品名称、库存与中奖概率，页面实时提示概率总和是否控制在 100% 以内；在“中奖记录”按时间查看会员、奖品与时间并可删除；“用户管理”用于查看和解除会员绑定。分享入口直接生成门店小程序码与专属短链接，可保存后贴在店里或发到群里。',
+            en: 'On the merchant side the goal was configuration that needs no training: add or edit a prize\'s name, stock and probability under Prizes, with a live hint on whether the total stays within 100%; review the member, prize and time under Winning records and delete entries; view or unbind members under Users. The share panel generates a store mini-program code to save and a dedicated short link for in-store posters or chats.',
+          },
+          {
+            zh: '视觉与实现上，界面基于微信小程序原生框架与 Vant Weapp 组件库搭建，表单、弹窗、列表和状态提示保持统一的组件语汇；数据通过云开发接口读写，加载过程用骨架屏占位，避免出现整页空白。',
+            en: 'Visually the app is built on the native WeChat Mini Program framework with Vant Weapp, so forms, popups, lists and status hints share one component language. Data is read and written through Cloud Development, and skeletons hold the layout while pages load instead of showing a blank screen.',
+          },
+          {
+            zh: '视觉上采用柔和的粉色系与圆角卡片，更贴近美容门店的调性；奖品扇区用浅色而不是高饱和色，避免抢过转盘中心按钮和门店标识，让“还能不能抽、点了会怎样”一眼可见。',
+            en: 'Visually it uses a soft pink palette and rounded cards that suit a beauty store; prize sectors stay light rather than saturated so they do not compete with the centre button or the store logo, making "can I still draw and what happens next" clear at a glance.',
+          },
+          {
+            zh: '因为项目由多人协作，我负责的页面需要和云开发接口以及店家端、管理端对齐字段与状态：剩余次数、奖品库存、中奖记录展示的都是同一份数据，改动一个字段前要先确认另外两端是否受影响。',
+            en: 'Because the project was built by several contributors, the pages I owned had to stay aligned with the Cloud Development APIs and with the merchant and admin ends: remaining draws, prize stock and winning records all read the same data, so a field change had to be checked against the other two sides first.',
+          },
+        ],
+        figures: [
+          {
+            items: [
+              {
+                media: 'lottery/wheel',
+                label: { zh: '抽奖转盘 · 顾客端', en: 'Lucky wheel · customer side' },
+              },
+            ],
+            caption: {
+              zh: '顾客端抽奖转盘界面：活动入口、剩余次数与中奖记录（已上线门店业务使用，品牌信息已打码）',
+              en: 'Customer-side lucky wheel: campaign entry, remaining draws and winning records (live in the store business; brand names pixelated)',
+            },
+          },
         ],
       },
       {
         no: '03',
+        layout: 'stacked',
         title: { zh: '功能覆盖', en: 'Scope' },
         bullets: [
           {
-            zh: '顾客端：活动入口、转盘抽奖、中奖结果与记录、店铺信息展示。',
-            en: 'Customer side: campaign entry, wheel draw, results and winning records, store information.',
+            zh: '顾客端 · 参与：门店标识与名称、会员昵称验证、剩余抽奖次数、转盘抽奖、结果弹窗与彩屑反馈、中奖记录列表。',
+            en: 'Customer · participation: store logo and name, member nickname verification, remaining draws, wheel draw, result popup with confetti, winning records.',
           },
           {
-            zh: '商家端：奖品与库存配置、中奖记录查看与核销、活动数据统计、分享链接。',
-            en: 'Merchant side: prize and inventory setup, winning-record review and redemption, campaign statistics and share links.',
+            zh: '顾客端 · 次数与绑定：抽奖次数用完后中心按钮显示“已用完”；一个微信用户绑定到一家门店后，不能同时到其他门店参与，避免跨店重复抽奖。',
+            en: 'Customer · limits: once draws run out the centre button reads "used up"; a WeChat user bound to one store cannot also draw at another, preventing repeat participation across stores.',
           },
           {
-            zh: '实现基础：微信小程序与云开发。',
-            en: 'Foundation: WeChat Mini Program with Cloud Development.',
+            zh: '商家端 · 奖品：添加、编辑、删除奖品，设置名称、库存与 0–100 的整型概率，页面实时显示总奖品数与概率总和，并提示概率总和不应超过 100%。',
+            en: 'Merchant · prizes: add, edit and delete prizes with a name, stock and an integer probability from 0 to 100; the page shows the prize count and running probability total with a reminder that it should stay within 100%.',
+          },
+          {
+            zh: '商家端 · 记录与用户：查看中奖会员、奖品与时间，删除单条或全部记录；查看已绑定的会员及其绑定时间，并可解除绑定。',
+            en: 'Merchant · records and users: view the winning member, prize and time, delete one or all records, and review bound members and their binding time or unbind them.',
+          },
+          {
+            zh: '商家端 · 分享：在后台生成门店小程序码并保存，同时提供专属短链接，方便线下张贴或线上转发。',
+            en: 'Merchant · sharing: generate and save a store mini-program code in the backend, plus a dedicated short link for offline posters or online forwarding.',
+          },
+          {
+            zh: '平台管理端：店铺的新增、修改与删除，客户数量与店家数量统计；商家端与管理端入口均需密码验证。',
+            en: 'Platform admin: create, edit and delete stores, see customer and store counts; both merchant and admin entries require password verification.',
+          },
+          {
+            zh: '实现基础：微信小程序原生开发、Vant Weapp 组件库与微信云开发（云函数 + 云数据库），无需自建服务器。',
+            en: 'Foundation: native WeChat Mini Program development with Vant Weapp and WeChat Cloud Development (cloud functions and cloud database); no self-hosted server required.',
+          },
+        ],
+        figures: [
+          {
+            items: [
+              {
+                media: 'lottery/store-admin',
+                label: { zh: '店铺后台 · 奖品与概率配置', en: 'Store admin · prizes and probabilities' },
+              },
+              {
+                media: 'lottery/promo',
+                label: { zh: '店铺后台 · 分享与中奖记录', en: 'Store admin · sharing and winning records' },
+              },
+              {
+                media: 'lottery/admin',
+                label: { zh: '平台管理后台 · 门店与用户', en: 'Platform admin · stores and users' },
+              },
+            ],
+            caption: {
+              zh: '商家端与平台管理端界面：奖品概率与库存配置、分享入口、中奖记录与门店管理（已上线，界面数据为真实业务数据，品牌信息已打码）',
+              en: 'Merchant and platform admin screens: prize, probability and stock setup, sharing entry, winning records and store management (live; real business data in the UI, brand names pixelated)',
+            },
           },
         ],
       },
       {
         no: '04',
+        layout: 'stacked',
         title: { zh: '结果与边界', en: 'Outcome and boundaries' },
         paragraphs: [
           {
@@ -396,6 +604,14 @@ export const projects = [
           {
             zh: '它证明的是更具体的一件事：我能把真实业务需求转成可用的前端体验，并和其他参与者一起把项目推到上线。',
             en: 'The evidence it provides is narrower and real: I can turn a business requirement into a usable front-end experience and work with others to ship it.',
+          },
+          {
+            zh: '上线也不是终点。从更新日志看，之后仍围绕真实使用持续修改：调整底部入口与抽奖页的按钮、补充短链接生成、修复店铺图片在部分设备上不显示等。这些改动都不大，但都来自具体的使用问题，也让我熟悉了在已上线的小程序上做增量修改的节奏。',
+            en: 'Going live was not the end. The changelog shows continued fixes driven by actual use: adjusting the bottom entry and lottery-page buttons, adding short link generation, and fixing store images not showing on some devices. None of these are large changes, but each came from a concrete usage issue, and they taught me what incremental work on a live mini-program actually feels like.',
+          },
+          {
+            zh: '项目由多人协作完成，我的贡献集中在前端 UI 设计与交互功能，后端与数据部分在协作中完成，因此这里不把它描述成独立全栈作品。页面截图均来自上线版本，界面内为真实业务数据，品牌信息已打码。',
+            en: 'The project was built by several contributors, and my contribution is concentrated on front-end UI design and interactive features, with the backend and data side handled collaboratively; I therefore do not present it as a solo full-stack piece. Screenshots on this page come from the live version, showing real business data with brand names pixelated.',
           },
         ],
       },
@@ -407,6 +623,7 @@ export const projects = [
     tracks: ['analysis'],
     primaryTrack: 'analysis',
     featured: false,
+    cover: 'erp/board',
     date: { zh: '2025 — 2026 学年', en: 'Academic year 2025–2026' },
     title: {
       zh: '沙盘现金流预测工具：把“利润 ≠ 现金”演算出来',
@@ -449,21 +666,52 @@ export const projects = [
     sections: [
       {
         no: '01',
+        layout: 'stacked-side',
         title: { zh: '起点：盈利不等于有现金', en: 'Starting point: profit is not cash' },
         paragraphs: [
           {
             zh: '在 ERP 沙盘模拟中，我担任 CEO，经历过营销预算扩张、应收账款膨胀与贴现成本上升。即使账面仍有利润，现金却持续紧张。这让我意识到：利润表回答“赚没赚”，现金流才回答“能不能活下去”。',
             en: 'In the ERP sandbox simulation I served as CEO and experienced marketing budgets expanding, receivables swelling and discounting costs rising. Even with accounting profit, cash remained tight. The lesson was that the income statement answers whether we earned a profit; cash flow answers whether we can survive.',
           },
+          {
+            zh: '沙盘规则把这件事体现得很直接：广告费要在年初用现金支付，订单回款却按 1Q–4Q 的账期分批收回；扩产、研发、认证和市场开拓都是先花钱、后见效。节奏一旦判断失误，利润表还好看，现金已经接近见底。',
+            en: 'The sandbox rules make this very concrete: advertising must be paid in cash at the start of the year, while order receipts return in instalments over 1Q–4Q terms; capacity, R&D, certification and market development all cost money before they pay off. Misjudge the timing and the income statement can still look fine while cash is nearly gone.',
+          },
+          {
+            zh: '这个课程原型就是把当时的教训做成可以反复推演的工具：录入 6 年经营数据，按沙盘规则把广告投入、生产线投资、融资与贴现对期末现金的影响逐步算出来，在决策前先看一遍现金会不会断。',
+            en: 'This course prototype turns that lesson into a tool that can be rehearsed: enter six years of operating data, trace advertising, production-line investment, financing and discounting through sandbox rules to ending cash, and see whether cash breaks before committing to a decision.',
+          },
+        ],
+        figures: [
+          {
+            media: 'erp/board',
+            caption: {
+              zh: '沙盘模拟现场：生产线、订单与采购中心共同决定现金的进出节奏',
+              en: 'The sandbox simulation: production lines, orders and the procurement centre together set the rhythm of cash in and out',
+            },
+            alt: {
+              zh: '俯拍的实物沙盘盘面照片，可见营销中心、生产线、产品与订单区、采购中心以及供应商区域',
+              en: 'Top-down photo of the physical sandbox board showing the marketing centre, production lines, product and order areas, procurement centre and supplier area',
+            },
+          },
         ],
       },
       {
         no: '02',
+        layout: 'stacked',
         title: { zh: '我的贡献', en: 'My contribution' },
         paragraphs: [
           {
             zh: '我提供沙盘规则文档，明确希望得到的预测目标与界面形式，并参与业务规则拆解、功能定义与多轮修改验收。界面和功能通过自然语言与 Trae 迭代完成，我没有手写源码。',
             en: 'I supplied the sandbox rule documents, specified the forecasting goal and interface form, and took part in rule breakdown, feature definition and several rounds of review. The UI and features were iterated through natural language with Trae; I did not hand-write the source code.',
+          },
+          {
+            zh: '动手前我先整理了一份建模设计文档：把沙盘里的利润表、资产负债表与费用投资项拆成 32 个字段（含年份），明确“广告费 → 销售收入 → 成本费用 → 净利润 → 期末现金”的分步预测链，以及安全、紧张、断裂三级预警的判定条件。没有直接用广告费端到端预测现金，是因为中间变量太多，误差大而且不可解释。',
+            en: 'Before building anything I wrote a modelling design document: the sandbox income statement, balance sheet and cost/investment items were broken into 32 fields (including year), defining a stepwise chain from advertising to sales to costs to net profit to ending cash, plus the conditions for the safe, tight and critical warning levels. I did not predict cash from advertising in one step because too many intermediate variables make the error large and the result hard to explain.',
+          },
+          {
+            zh: '界面被定义成四个页签：历史数据管理、现金流预测、可视化分析、敏感性分析，每个页签先写清输入项、结果项与图表类型，再让 AI 生成界面和代码。生成之后，我逐项对照沙盘规则检查字段含义、公式和边界情况，并经历多轮修补再定稿。',
+            en: 'The interface was specified as four tabs: historical data, cash-flow forecast, visual analysis and sensitivity analysis. For each tab I defined the inputs, outputs and chart types before asking the AI to generate the UI and code. Afterwards I checked field meanings, formulas and edge cases against the sandbox rules item by item, and went through several rounds of fixes before settling the build.',
           },
           {
             zh: '因此它证明的是业务理解与 AI 协作落地，而不是 Python 工程能力。',
@@ -473,29 +721,90 @@ export const projects = [
       },
       {
         no: '03',
+        layout: 'stacked',
         title: { zh: '原型能做什么', en: 'What the prototype does' },
         bullets: [
           {
-            zh: '维护 6 年沙盘经营数据，支持导入与导出。',
-            en: 'Maintain six years of sandbox operating data with import and export support.',
+            zh: '历史数据管理：维护 6 年经营数据，支持添加或删除年份、双击编辑单元格、加载示例数据、导入导出 CSV 与 Excel、导出文本报告，退出时自动保存到本地 CSV。',
+            en: 'Historical data: maintain six years of operating data with add/remove year, in-cell editing, sample data, CSV and Excel import/export, a text report export, and autosave to a local CSV on exit.',
           },
           {
-            zh: '根据广告费投入估算销售收入，再按沙盘规则推演成本、税费、融资与期末现金。',
-            en: 'Estimate sales from advertising spend, then trace costs, taxes, financing and ending cash through sandbox rules.',
+            zh: '现金流预测 · 输入：计划广告费、累计订单应收、生产线变更与新增投资（手工 / 半自动 / 全自动 / 柔性）、厂房类型、P2–P4 研发、ISO 认证、区域至国际四个市场开拓、长短期贷款与高利贷、应收账款贴现与账期、所有者权益等。',
+            en: 'Forecast · inputs: planned advertising, cumulative order receivables, production-line changes and investment (manual, semi-auto, auto, flexible), factory type, P2–P4 R&D, ISO certification, four new markets from regional to international, long/short-term and high-interest loans, receivables discounting and terms, owner equity and more.',
           },
           {
-            zh: '提供多级现金流预警、历史与相关性视图，以及广告费、投资、融资等变量的敏感性分析。',
-            en: 'Provide multi-level cash warnings, historical and correlation views, and sensitivity analysis over advertising, investment and financing variables.',
+            zh: '现金流预测 · 输出：先用历史数据拟合“广告费 → 销售收入”线性回归，再按历史比率与沙盘规则推演原材料、加工费、综合费用、折旧、按 33% 计提的所得税、利息与融资，得到预测销售收入、净利润、期末现金及构成明细；历史数据不足 3 年或拟合度 R² 低于 0.3 时会提示结果仅供参考。',
+            en: 'Forecast · outputs: fit a linear regression from advertising to sales on the historical data, then derive materials, processing, overhead, depreciation, income tax at 33%, interest and financing from historical ratios and sandbox rules, producing predicted sales, net profit, ending cash and a breakdown; with fewer than three years of data or R² below 0.3 it warns that results are indicative only.',
+          },
+          {
+            zh: '三级预警：期末现金 ≤ 0 为断裂，叠加最大可贷额度（所有者权益 × 2 − 已贷）后仍为负会额外提示超出融资能力；期末现金 < 20M 或贷款使用率 > 80% 为紧张；其余为安全。',
+            en: 'Three-level warnings: ending cash ≤ 0 is critical, with an extra notice when it stays negative even after the maximum loanable amount (owner equity × 2 minus loans held); ending cash < 20M or loan utilisation above 80% is tight; otherwise it is safe.',
+          },
+          {
+            zh: '可视化分析：可在历史现金流趋势、广告费 vs 销售收入散点与回归线、现金流构成堆积柱状图、相关性热力图四种图表间切换。',
+            en: 'Visual analysis: switch among four charts — historical cash-flow trend, advertising versus sales scatter with regression line, stacked cash-flow composition bars, and a correlation heatmap.',
+          },
+          {
+            zh: '敏感性分析：可选择广告费、生产线投资、长期贷款或短期贷款，自定义最小值、最大值与步长，逐点输出期末现金与预警状态并绘制折线，默认演示为广告费 0–30、步长 2。',
+            en: 'Sensitivity analysis: pick advertising, production-line investment, long-term or short-term loans, set min, max and step, then list ending cash and warning status per point with a line chart; the default run varies advertising from 0 to 30 in steps of 2.',
+          },
+          {
+            zh: '实现基础：Python + Tkinter 桌面界面，pandas、numpy、scikit-learn 与 matplotlib 负责数据、模型与图表，PyInstaller 打包为可执行文件。',
+            en: 'Foundation: a Python + Tkinter desktop UI with pandas, numpy, scikit-learn and matplotlib for data, models and charts, packaged with PyInstaller into a runnable executable.',
+          },
+        ],
+        figures: [
+          {
+            media: 'erp/trend',
+            caption: {
+              zh: '「可视化分析」页：示例数据下期末现金与净利润的走势并不一致',
+              en: '"Visualisation" tab: with the sample data, ending cash and net profit do not move together',
+            },
+            alt: {
+              zh: '折线图：横轴为第 1 至第 6 年，三条折线分别是期末现金、销售收入与净利润',
+              en: 'Line chart over years 1 to 6 with three series: ending cash, sales revenue and net profit',
+            },
+          },
+          {
+            media: 'erp/history',
+            caption: {
+              zh: '「历史数据管理」页：6 年沙盘经营示例数据，从广告费到期末现金余额逐项可查',
+              en: '"Historical data" tab: six years of sandbox sample data, traceable from advertising spend to ending cash',
+            },
+            alt: {
+              zh: '桌面应用截图：工具栏与第 1 至第 6 年的经营数据表，列包括广告费总额、销售额、原材料采购额、净利润与期末现金余额',
+              en: 'Desktop app screenshot: a toolbar and a table of years 1 to 6 with advertising spend, sales, raw-material purchases, net profit and ending cash',
+            },
+          },
+          {
+            media: 'erp/sensitivity',
+            caption: {
+              zh: '「敏感性分析」页：广告费在 5–30 区间变动时，示例数据下的期末现金始终处于“紧张”预警',
+              en: '"Sensitivity analysis" tab: as advertising spend varies from 5 to 30, ending cash stays in the "tight" warning band on the sample data',
+            },
+            alt: {
+              zh: '左侧为分析变量与区间设置，下方为变量值、期末现金与预警状态的结果表，右侧为对应的折线图',
+              en: 'Analysis variable and range settings on the left, a results table of variable value, ending cash and warning status below, and the matching line chart on the right',
+            },
           },
         ],
       },
       {
         no: '04',
+        layout: 'stacked',
         title: { zh: '边界与反思', en: 'Boundaries and reflection' },
         paragraphs: [
           {
             zh: '它适合作为课程作品和商业分析表达：规则驱动的推演有解释力，但其中的线性回归是样本内校准，不能包装成高精度预测或算法岗作品。',
             en: 'The tool works as a course project and a way to communicate business analysis. Its rule-based projection is explainable, but the linear regression is calibrated in-sample and should not be presented as high-accuracy prediction or as an algorithms portfolio.',
+          },
+          {
+            zh: '模型本身也做了明显简化：成本费用按历史平均比率推演，广告费到销售只用一个线性回归，既没有模拟同行竞价，也不包含订单随机性与多期产能约束。因此它适合课堂推演和解释“利润 ≠ 现金”的机制，不能当作真实经营决策系统。',
+            en: 'The model itself is deliberately simplified: costs follow historical average ratios, advertising reaches sales through a single linear regression, and competitor bidding, order randomness and multi-period capacity constraints are not simulated. It is therefore suited to classroom rehearsal and explaining the "profit is not cash" mechanism, not to real operating decisions.',
+          },
+          {
+            zh: '验证过程也说明 AI 结果必须由人把关：原型生成后我逐项对照沙盘规则检查字段、公式和边界，并经历了多轮修补（如预测按钮无响应、结果区与输入区不对应）。界面中的 6 年数据是示例数据，不代表任何真实企业。',
+            en: 'The verification process also showed that AI output has to be checked by a person: after the prototype was generated I checked fields, formulas and edge cases against the sandbox rules item by item, and went through several rounds of fixes such as an unresponsive predict button and result labels that did not match the inputs. The six years of data shown in the UI are sample data, not any real company.',
           },
           {
             zh: '对我更有价值的是：先定义业务问题，再决定模型与工具；AI 能加速实现，但校验规则和结果仍然由人负责。',
@@ -596,8 +905,8 @@ export const projects = [
         title: { zh: '下一步', en: 'Next step' },
         paragraphs: [
           {
-            zh: '在 qhj.asia 完成部署与访问验证后，会补上简历 PDF 与真实界面截图，并根据真实投递反馈调整案例顺序和文案。尚未发生的访问量、转化率或其他运营数据不会出现在这里。',
-            en: 'After deployment and access checks on qhj.asia, I will add a resume PDF and real interface captures, then refine case order and copy based on real applications. Visitor, conversion and other operating metrics will not appear here until they exist.',
+            zh: '在 qhj.asia 完成部署与访问验证后，各案例已补上界面截图与实验输出图，后续还会补上简历 PDF，并根据真实投递反馈调整案例顺序和文案。尚未发生的访问量、转化率或其他运营数据不会出现在这里。',
+            en: 'After deployment and access checks on qhj.asia, interface captures and experiment outputs have been added to the cases, and a resume PDF will follow. Case order and copy will be refined based on real applications. Visitor, conversion and other operating metrics will not appear here until they exist.',
           },
         ],
       },

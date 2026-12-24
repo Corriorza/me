@@ -3,6 +3,7 @@ import { watch } from 'vue'
 import { RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import NavBar from '@/components/NavBar.vue'
+import ImageLightbox from '@/components/ImageLightbox.vue'
 
 const { t, locale } = useI18n()
 
@@ -51,5 +52,6 @@ watch(locale, applyMeta, { immediate: true })
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蒙ICP备2026010054号-1</a>
       </p>
     </footer>
+    <ImageLightbox />
   </div>
 </template>
