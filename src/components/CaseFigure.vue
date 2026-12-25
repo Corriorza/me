@@ -27,7 +27,12 @@ function zoom() {
 </script>
 
 <template>
-  <figure v-if="asset" class="case-figure" :class="figure.layout ? `case-figure--${figure.layout}` : null">
+  <figure
+    v-if="asset"
+    v-reveal
+    class="case-figure"
+    :class="figure.layout ? `case-figure--${figure.layout}` : null"
+  >
     <button type="button" class="case-figure__zoom" :aria-label="t('common.zoomImage')" @click="zoom">
       <img
         :src="asset.src"
@@ -39,6 +44,7 @@ function zoom() {
         loading="lazy"
         decoding="async"
       />
+      <span class="case-figure__hint" aria-hidden="true">{{ t('common.zoomImage') }}</span>
     </button>
     <figcaption class="case-figure__caption">{{ l(figure.caption) }}</figcaption>
   </figure>

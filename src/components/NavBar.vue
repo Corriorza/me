@@ -29,7 +29,7 @@ function toggleLocale() {
 <template>
   <header class="nav">
     <div class="nav__inner">
-      <RouterLink to="/" class="nav__brand">
+      <RouterLink to="/" class="nav__brand cursor-target">
         <span class="nav__mark" aria-hidden="true">AZ</span>
         <span class="nav__name">{{ t('home.dossierName') }}</span>
         <span class="nav__role">{{ t('nav.brandRole') }}</span>
@@ -40,7 +40,7 @@ function toggleLocale() {
           v-for="item in links"
           :key="item.key"
           :to="item.to"
-          class="nav__link"
+          class="nav__link cursor-target"
           :class="{ 'is-active': isActive(item) }"
           :aria-current="isActive(item) ? 'page' : undefined"
         >
@@ -50,7 +50,7 @@ function toggleLocale() {
 
       <div class="nav__tools">
         <button
-          class="nav__lang"
+          class="nav__lang cursor-target"
           type="button"
           :aria-label="t('nav.switchLang')"
           @click="toggleLocale"
@@ -58,7 +58,7 @@ function toggleLocale() {
           {{ locale === 'en' ? '中' : 'EN' }}
         </button>
         <button
-          class="nav__theme"
+          class="nav__theme cursor-target"
           type="button"
           :aria-label="theme.isDark ? t('nav.switchToLight') : t('nav.switchToDark')"
           @click="theme.toggle()"

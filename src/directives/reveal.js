@@ -1,11 +1,23 @@
 // v-reveal：滚动到视口时给元素加 .is-visible，触发淡入上移动画
 // 基类 .reveal（隐藏态）由指令自己注入，模板只需写 v-reveal
+// 可选延迟：v-reveal="80" 或 v-reveal="{ delay: 80 }"，用于错峰入场
 // 尊重 prefers-reduced-motion；不支持 IntersectionObserver 时直接显示
 const observerMap = new WeakMap()
 
+function resolveDelay(value) {
+  if (typeof value === 'number') return Math.max(0, value)
+  if (value && typeof value === 'object' && typeof value.delay === 'number') {
+    return Math.max(0, value.delay)
+  }
+  return 0
+}
+
 export default {
-  mounted(el) {
+  mounted(el, binding) {
     el.classList.add('reveal')
+
+    const delay = resolveDelay(binding.value)
+    if (delay) el.style.setProperty('--reveal-delay', `${delay}ms`)
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduceMotion || typeof IntersectionObserver === 'undefined') {

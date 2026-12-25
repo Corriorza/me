@@ -9,6 +9,9 @@ export default defineConfig({
     port: 5173, // 指定端口
     strictPort: false,
     allowedHosts: true, // 允许任意 Host 访问（容器/内网开发环境）
+    proxy: {
+      '/me': 'http://127.0.0.1:8787',
+    },
   },
   plugins: [vue()],
   resolve: {

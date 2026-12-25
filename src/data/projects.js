@@ -830,8 +830,8 @@ export const projects = [
       en: 'me job-seeking portfolio',
     },
     summary: {
-      zh: '你正在浏览的这个网站。围绕商业分析与产品运营两条求职方向，把分散的科研、产品实践与课程作品整理成结构清晰、事实可核对的案例。',
-      en: 'The site you are reading. Built around two job directions, business analysis and product operations, it turns scattered research, product practice and coursework into structured cases whose facts can be checked.',
+      zh: '你正在浏览的这个网站。围绕 AI 产品应用、产品运营、数据化运营与商业分析、业务分析等求职方向，把分散的科研、产品实践与课程作品整理成结构清晰、事实可核对的案例。',
+      en: 'The site you are reading. Built around AI product application, product operations, data-driven operations and business analysis, it turns scattered research, product practice and coursework into structured cases whose facts can be checked.',
     },
     role: {
       zh: '内容口径 · 信息架构 · 设计实现（AI 辅助）',
@@ -855,10 +855,6 @@ export const projects = [
       {
         label: { zh: '访问线上站点', en: 'Visit live site' },
         url: 'https://qhj.asia',
-      },
-      {
-        label: { zh: '查看源码（Gitee）', en: 'Source on Gitee' },
-        url: 'https://gitee.com/Corriorza/me',
       },
     ],
     sections: [
@@ -901,16 +897,6 @@ export const projects = [
           {
             zh: '前端由 AI 编程工具辅助实现，我负责内容口径、信息取舍与验收。',
             en: 'The front end was implemented with AI coding assistance; I owned the content facts, information choices and acceptance.',
-          },
-        ],
-      },
-      {
-        no: '04',
-        title: { zh: '下一步', en: 'Next step' },
-        paragraphs: [
-          {
-            zh: '站点已在 https://qhj.asia 部署上线并启用 HTTPS，各案例已补上界面截图与实验输出图；后续还会补上简历 PDF，并根据真实投递反馈调整案例顺序和文案。尚未发生的访问量、转化率或其他运营数据不会出现在这里。',
-            en: 'The site is live at https://qhj.asia with HTTPS enabled, and interface captures and experiment outputs have been added to the cases. A resume PDF will follow, and case order and copy will be refined based on real applications. Visitor, conversion and other operating metrics will not appear here until they exist.',
           },
         ],
       },

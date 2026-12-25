@@ -1,5 +1,21 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
+import { projects } from '@/data/projects'
+import {
+  finishPageDwell,
+  startPageDwell,
+  trackPageView,
+  trackProjectView,
+} from '@/utils/analytics'
+
+const projectIds = new Set(projects.map((project) => project.id))
+
+function projectIdForRoute(to) {
+  if (to.name !== 'project-detail') return null
+  const raw = to.params.id
+  const projectId = Array.isArray(raw) ? raw[0] : raw
+  return typeof projectId === 'string' && projectIds.has(projectId) ? projectId : null
+}
 
 const router = createRouter({
   // 使用 HTML5 History 模式，URL 中不会有 #；部署时需要服务器做 SPA 回退（见 README）
@@ -37,6 +53,11 @@ const router = createRouter({
       component: () => import('@/views/ContactView.vue'),
     },
     {
+      path: '/console',
+      name: 'console',
+      component: () => import('@/views/AdminView.vue'),
+    },
+    {
       // 技能页已并入「关于我」，保留旧链接可用
       path: '/skills',
       redirect: '/about',
@@ -47,6 +68,18 @@ const router = createRouter({
       redirect: '/',
     },
   ],
+})
+
+router.beforeEach((to, from) => {
+  if (to.fullPath !== from.fullPath) finishPageDwell()
+})
+
+router.afterEach((to, _from, failure) => {
+  if (failure || to.path.startsWith('/console')) return
+  const projectId = projectIdForRoute(to)
+  startPageDwell(projectId)
+  trackPageView()
+  if (projectId) trackProjectView(projectId)
 })
 
 export default router

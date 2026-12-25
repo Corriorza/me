@@ -37,6 +37,7 @@ function zoom(item) {
 <template>
   <figure
     v-if="items.length"
+    v-reveal
     class="case-figure phone-strip"
     :class="[
       layoutClass,
@@ -46,10 +47,11 @@ function zoom(item) {
   >
     <div class="phone-strip__track">
       <button
-        v-for="item in items"
+        v-for="(item, index) in items"
         :key="item.media"
         type="button"
         class="phone-strip__item"
+        :style="{ '--phone-index': index }"
         :aria-label="`${t('common.zoomImage')}: ${l(item.label)}`"
         @click="zoom(item)"
       >
