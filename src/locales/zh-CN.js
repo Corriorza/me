@@ -61,7 +61,7 @@ export default {
     methodThreeTitle: '借助 AI 落地',
     methodThreeDesc: '把规则、目标与验收标准讲清楚，用 AI 工具加速实现；不以工具名替代交付物。',
     toolsLabel: '常用工具',
-    toolsValue: 'Python · pandas · scikit-learn · Excel · Power BI · SPSS · Vue 3',
+    toolsValue: 'Python · pandas · scikit-learn · Excel · SPSS · Vue 3',
     ctaEyebrow: 'OPEN TO OPPORTUNITIES',
     ctaHeading: '正在寻找 AI 产品应用、产品运营、数据化运营、商业分析或业务分析方向的机会。',
     ctaText: '如果你在南京、苏州、无锡、常州、上海、杭州、济南或扬州有合适的校招或实习岗位，欢迎与我聊聊。',
@@ -106,7 +106,7 @@ export default {
     secondaryLabel: '备选',
     secondaryTitle: '商业分析 / 业务分析',
     secondaryDesc:
-      '把业务问题拆成指标与假设，用 Excel、Power BI、Python 做分析，并讲清结论的适用范围。适合从数据中发现经营问题、支持决策的岗位。',
+      '把业务问题拆成指标与假设，用 Excel、Python 做分析，并讲清结论的适用范围。适合从数据中发现经营问题、支持决策的岗位。',
     secondaryProof: '代表证据：氢价时间序列研究、ERP 现金流原型',
     citiesLabel: '意向城市',
     cities: '南京 · 苏州 · 无锡 · 常州 · 上海 · 杭州 · 济南 · 扬州',
