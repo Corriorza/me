@@ -14,6 +14,7 @@ const authError = ref('')
 const pageError = ref('')
 
 const rangeMode = ref('7d')
+const scope = ref('others')
 const from = ref('')
 const to = ref('')
 const overview = ref(null)
@@ -33,6 +34,7 @@ let previousRobots = null
 let robotsMeta = null
 
 const totalPages = computed(() => Math.max(1, Math.ceil(messageTotal.value / PAGE_SIZE)))
+const scopeLabel = computed(() => (scope.value === 'owner' ? '我自己' : '其他人'))
 
 const projectCards = computed(() =>
   projects.map((project) => {
@@ -50,13 +52,15 @@ const projectCards = computed(() =>
 )
 
 const trendRows = computed(() =>
-  (overview.value?.daily || []).filter(
-    (row) =>
-      row.pv > 0 ||
-      row.uv > 0 ||
-      row.dwellSamples > 0 ||
-      (Array.isArray(row.guestbookMessages) && row.guestbookMessages.length > 0),
-  ),
+  (overview.value?.daily || [])
+    .filter(
+      (row) =>
+        row.pv > 0 ||
+        row.uv > 0 ||
+        row.dwellSamples > 0 ||
+        (Array.isArray(row.guestbookMessages) && row.guestbookMessages.length > 0),
+    )
+    .sort((left, right) => right.date.localeCompare(left.date)),
 )
 
 function formatDate(date) {
@@ -138,6 +142,7 @@ function clearSession() {
   sessionStorage.removeItem(TOKEN_KEY)
   token.value = ''
   authenticated.value = false
+  scope.value = 'others'
   overview.value = null
   projectStats.value = null
   messages.value = []
@@ -148,10 +153,20 @@ function clearSession() {
   pageError.value = ''
 }
 
-function logout() {
+async function logout() {
+  const currentToken = token.value
   clearSession()
   tokenInput.value = ''
   authError.value = ''
+  if (!currentToken) return
+  try {
+    await fetch('/me/admin/session', {
+      method: 'DELETE',
+      headers: { 'X-Admin-Token': currentToken },
+    })
+  } catch {
+    // 本地会话已清除，网络失败不影响退出
+  }
 }
 
 async function login() {
@@ -197,7 +212,7 @@ async function loadAll() {
 async function loadOverview() {
   statsLoading.value = true
   try {
-    const query = new URLSearchParams({ from: from.value, to: to.value })
+    const query = new URLSearchParams({ from: from.value, to: to.value, scope: scope.value })
     overview.value = await apiRequest(`/me/admin/stats/overview?${query}`)
   } catch (error) {
     if (authenticated.value) pageError.value = error.message
@@ -208,7 +223,7 @@ async function loadOverview() {
 
 async function loadProjects() {
   try {
-    const query = new URLSearchParams({ from: from.value, to: to.value })
+    const query = new URLSearchParams({ from: from.value, to: to.value, scope: scope.value })
     projectStats.value = await apiRequest(`/me/admin/stats/projects?${query}`)
   } catch (error) {
     if (authenticated.value) pageError.value = error.message
@@ -238,6 +253,15 @@ function selectRange(mode) {
     return
   }
   applyDateRange(mode)
+  if (authenticated.value) {
+    loadOverview()
+    loadProjects()
+  }
+}
+
+function selectScope(nextScope) {
+  if (nextScope === scope.value) return
+  scope.value = nextScope
   if (authenticated.value) {
     loadOverview()
     loadProjects()
@@ -357,7 +381,7 @@ onBeforeUnmount(() => {
 
     <form v-if="!authenticated" class="panel login" @submit.prevent="login">
       <h2>管理员验证</h2>
-      <p class="muted">输入服务器环境变量中配置的管理密码。密码只保存在当前浏览器会话。</p>
+      <p class="muted">输入服务器环境变量中配置的管理密码。密码只保存在当前浏览器会话；验证通过后，此浏览器访问公开页面时会单独计入“我自己”。</p>
       <label class="field">
         <span>管理密码</span>
         <input
@@ -404,6 +428,32 @@ onBeforeUnmount(() => {
       </section>
 
       <section class="stats-area" aria-label="核心指标与项目统计">
+        <div class="scope-bar">
+          <div class="scope-bar__copy">
+            <span class="scope-bar__label">统计对象</span>
+            <p class="muted">登录管理后台后，当前浏览器在公开页面的访问会归入“我自己”。</p>
+          </div>
+          <div class="scope-switch" role="group" aria-label="切换统计对象">
+            <button
+              class="chip"
+              :class="{ 'is-active': scope === 'others' }"
+              type="button"
+              :aria-pressed="scope === 'others'"
+              @click="selectScope('others')"
+            >
+              其他人
+            </button>
+            <button
+              class="chip"
+              :class="{ 'is-active': scope === 'owner' }"
+              type="button"
+              :aria-pressed="scope === 'owner'"
+              @click="selectScope('owner')"
+            >
+              我自己
+            </button>
+          </div>
+        </div>
         <div class="stats-grid">
           <article class="panel stat">
             <p>页面浏览 PV</p>
@@ -439,7 +489,7 @@ onBeforeUnmount(() => {
 
       <section class="panel">
         <div class="panel__head">
-          <h2>访问趋势</h2>
+          <h2>访问趋势 · {{ scopeLabel }}</h2>
           <span class="muted">{{ statsLoading ? '加载中…' : `${overview?.from || ''} 至 ${overview?.to || ''}` }}</span>
         </div>
         <div v-if="trendRows.length" class="table-wrap">
@@ -737,6 +787,38 @@ onBeforeUnmount(() => {
 .stats-area {
   display: grid;
   gap: 0.75rem;
+}
+
+.scope-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.scope-bar__copy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.scope-bar__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.scope-bar__copy p {
+  margin: 0;
+}
+
+.scope-switch {
+  display: inline-flex;
+  gap: 0.35rem;
 }
 
 .stats-grid {
