@@ -1,16 +1,16 @@
 {
-  "name": "Corriorza｜AI 产品应用 × 产品运营 × 数据化运营 × 商业分析｜求职作品集",
+  "name": "Corriorza｜AI 产品应用 × 数据分析 × 产品运营 × 数据化运营 × 商业分析｜求职作品集",
   "short_name": "Corriorza · 作品集",
-  "description": "Corriorza 的求职作品集：AI 产品应用、产品运营、数据化运营与商业分析方向的项目案例。",
+  "description": "Corriorza 的求职作品集：AI 产品应用、数据分析、产品运营、数据化运营与商业分析方向的项目案例。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#fafaf7",
-  "theme_color": "#c83728",
+  "theme_color": "#1d4fd8",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/favicon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

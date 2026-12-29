@@ -1,16 +1,16 @@
 export default {
   site: {
-    title: 'Corriorza｜AI 应用产品 × 产品运营 × 数据化运营 × 商业分析｜2027 届作品集',
+    title: 'Corriorza｜AI 产品应用 × 数据分析 × 产品运营 × 数据化运营 × 商业分析｜2027 届作品集',
     description:
-      'Corriorza 的求职作品集：聚焦 AI 应用产品、产品运营、数据化运营与商业分析、业务分析，展示氢价时间序列研究、QHJ 校园平台产品实践、上线抽奖小程序与 ERP 课程作品。',
-    keywords: 'Corriorza, AI 应用产品, 产品运营, 数据化运营, 商业分析, 业务分析, 数据分析, 时间序列, 作品集, 2027 届',
+      'Corriorza 的求职作品集：聚焦 AI 产品应用、数据分析、产品运营、数据化运营与商业分析、业务分析，展示氢价时间序列研究、QHJ 校园平台产品实践、上线抽奖小程序与 ERP 课程作品。',
+    keywords: 'Corriorza, AI 产品应用, 数据分析, 产品运营, 数据化运营, 商业分析, 业务分析, 时间序列, 作品集, 2027 届',
   },
   nav: {
     home: '首页',
     projects: '项目',
     about: '关于',
     contact: '联系',
-    brandRole: 'AI 应用产品 × 产品运营 × 数据化运营',
+    brandRole: 'AI 产品应用 × 数据分析 × 产品运营',
     switchLang: 'Switch to English',
     switchToLight: '切换到亮色',
     switchToDark: '切换到暗色',
@@ -23,7 +23,7 @@ export default {
     close: '关闭',
   },
   footer: {
-    credit: '© {year} Corriorza · AI 应用产品 × 产品运营 × 数据化运营 × 商业分析',
+    credit: '© {year} Corriorza · AI 产品应用 × 数据分析 × 产品运营 × 数据化运营 × 商业分析',
   },
   home: {
     eyebrow: '求职作品集 · 2027 届',
@@ -31,7 +31,7 @@ export default {
     headlineMid: '做成',
     headlineAccent: '可验证',
     headlineTail: '的方案。',
-    lead: '我是 Corriorza，中国矿业大学电子商务专业 2027 届本科生。聚焦 AI 应用产品、产品运营、数据化运营、商业分析与业务分析：用数据和结构化思考理解问题，用原型把方案推进到可演示。',
+    lead: '我是 Corriorza，中国矿业大学电子商务专业 2027 届本科生。聚焦 AI 产品应用、数据分析、产品运营、数据化运营、商业分析与业务分析：用数据和结构化思考理解问题，用原型把方案推进到可演示。',
     heroPrimary: '查看代表案例',
     heroSecondary: '了解我的能力',
     dossierLabel: 'CANDIDATE DOSSIER / 2027',
@@ -39,7 +39,7 @@ export default {
     dossierName: 'Corriorza',
     dossierSub: 'AZ · 电子商务 · 本科',
     primaryLabel: '主投方向',
-    primaryValue: 'AI 应用产品 / 产品运营 / 数据化运营',
+    primaryValue: 'AI 产品应用 / 数据分析 / 产品运营 / 数据化运营',
     secondaryLabel: '备选方向',
     secondaryValue: '商业分析 / 业务分析',
     citiesLabel: '意向城市',
@@ -63,7 +63,7 @@ export default {
     toolsLabel: '常用工具',
     toolsValue: 'Python · pandas · scikit-learn · Excel · SPSS · Vue 3',
     ctaEyebrow: 'OPEN TO OPPORTUNITIES',
-    ctaHeading: '正在寻找 AI 产品应用、产品运营、数据化运营、商业分析或业务分析方向的机会。',
+    ctaHeading: '正在寻找 AI 产品应用、数据分析、产品运营、数据化运营、商业分析或业务分析方向的机会。',
     ctaText: '如果你在南京、苏州、无锡、常州、上海、杭州、济南或扬州有合适的校招或实习岗位，欢迎与我聊聊。',
     ctaPrimary: '联系我',
     ctaSecondary: '查看全部项目',
@@ -99,10 +99,10 @@ export default {
     focusEyebrow: 'DIRECTION / 求职方向',
     focusHeading: '两个相邻方向，同一套底层能力。',
     primaryLabel: '主投',
-    primaryTitle: 'AI 应用产品 / 产品运营 / 数据化运营',
+    primaryTitle: 'AI 产品应用 / 数据分析 / 产品运营 / 数据化运营',
     primaryDesc:
-      '用数据和用户视角理解业务，梳理流程、指标与运营动作，借助 AI 把想法推进成可演示的原型，并在反馈中迭代。',
-    primaryProof: '代表证据：QHJ 产品与架构实践、上线抽奖小程序',
+      '用数据和用户视角理解业务：用 Python、Excel 做数据分析与建模，也能梳理流程、指标与运营动作，借助 AI 把想法推进成可演示的原型。',
+    primaryProof: '代表证据：氢价时间序列研究、QHJ 产品与架构实践、上线抽奖小程序',
     secondaryLabel: '备选',
     secondaryTitle: '商业分析 / 业务分析',
     secondaryDesc:
@@ -117,9 +117,9 @@ export default {
     matrix: {
       analysis: {
         no: '01',
-        capability: '商业分析 / 数据分析',
+        capability: '数据分析 / 商业分析',
         desc: '把业务问题转成可计算的指标与假设，完成数据清洗、描述分析、模型实验与结果解释。',
-        tools: 'Python · pandas · scikit-learn · SPSS · Excel',
+        tools: 'Python · pandas · scikit-learn · SQL · Excel · SPSS',
         evidence: '氢价时间序列研究 →',
       },
       business: {
@@ -160,7 +160,7 @@ export default {
   contact: {
     eyebrow: 'CONTACT / 联系我',
     title: '方向匹配的话，欢迎来信。',
-    deck: '我主要寻找 AI 应用产品、产品运营、数据化运营、商业分析与业务分析方向的校招或实习机会。如果有合适的岗位或团队，欢迎直接来信。',
+    deck: '我主要寻找 AI 产品应用、数据分析、产品运营、数据化运营、商业分析与业务分析方向的校招或实习机会。如果有合适的岗位或团队，欢迎直接来信。',
     infoHeading: '联系方式',
     directEmail: '直接发送邮件至',
     emailTip: '如果方便，来信时可以简单介绍岗位或团队情况，或说明想聊的问题和合适的时间，我会尽快回复。',
@@ -218,7 +218,7 @@ export default {
     campusVolunteerDesc: '负责联系几内亚留学生，协商到场时间与地点并协助搬运物资；与共同负责几内亚的同学分工协作，参与盖章、美食分发等现场支持。',
     focusHeading: '优先关注的方向',
     focusItems: [
-      'AI 应用产品 / 产品运营 / 数据化运营',
+      'AI 产品应用 / 数据分析 / 产品运营 / 数据化运营',
       '商业分析 / 业务分析',
     ],
   },

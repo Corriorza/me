@@ -830,8 +830,8 @@ export const projects = [
       en: 'me job-seeking portfolio',
     },
     summary: {
-      zh: '你正在浏览的这个网站。围绕 AI 产品应用、产品运营、数据化运营与商业分析、业务分析等求职方向，把分散的科研、产品实践与课程作品整理成结构清晰、事实可核对的案例。',
-      en: 'The site you are reading. Built around AI product application, product operations, data-driven operations and business analysis, it turns scattered research, product practice and coursework into structured cases whose facts can be checked.',
+      zh: '你正在浏览的这个网站。围绕 AI 产品应用、数据分析、产品运营、数据化运营与商业分析、业务分析等求职方向，把分散的科研、产品实践与课程作品整理成结构清晰、事实可核对的案例。',
+      en: 'The site you are reading. Built around AI product application, data analysis, product operations, data-driven operations and business analysis, it turns scattered research, product practice and coursework into structured cases whose facts can be checked.',
     },
     role: {
       zh: '内容口径 · 信息架构 · 设计实现（AI 辅助）',

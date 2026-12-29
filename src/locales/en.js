@@ -1,17 +1,17 @@
 export default {
   site: {
-    title: 'Corriorza · AI Product Application × Product Operations × Data-Driven Operations × Business Analysis · Class of 2027',
+    title: 'Corriorza · AI Product Application × Data Analysis × Product Operations × Data-Driven Operations × Business Analysis · Class of 2027',
     description:
-      'Job-seeking portfolio of Corriorza, focused on AI product application, product operations, data-driven operations and business analysis: hydrogen price forecasting research, the QHJ campus platform, a live lottery mini-program and an ERP course prototype.',
+      'Job-seeking portfolio of Corriorza, focused on AI product application, data analysis, product operations, data-driven operations and business analysis: hydrogen price forecasting research, the QHJ campus platform, a live lottery mini-program and an ERP course prototype.',
     keywords:
-      'Corriorza, AI product application, product operations, data-driven operations, business analysis, business analyst, data analysis, time series, portfolio, class of 2027',
+      'Corriorza, AI product application, data analysis, data analyst, product operations, data-driven operations, business analysis, business analyst, time series, portfolio, class of 2027',
   },
   nav: {
     home: 'Home',
     projects: 'Work',
     about: 'About',
     contact: 'Contact',
-    brandRole: 'AI Product Application × Product & Data Ops',
+    brandRole: 'AI Product Application × Data Analysis × Product Ops',
     switchLang: '切换到中文',
     switchToLight: 'Switch to light mode',
     switchToDark: 'Switch to dark mode',
@@ -24,7 +24,7 @@ export default {
     close: 'Close',
   },
   footer: {
-    credit: '© {year} Corriorza · AI Product Application × Product Operations × Data-Driven Operations × Business Analysis',
+    credit: '© {year} Corriorza · AI Product Application × Data Analysis × Product Operations × Data-Driven Operations × Business Analysis',
   },
   home: {
     eyebrow: 'JOB-SEEKING PORTFOLIO · CLASS OF 2027',
@@ -32,7 +32,7 @@ export default {
     headlineMid: 'into ',
     headlineAccent: 'testable',
     headlineTail: ' solutions.',
-    lead: 'I am Corriorza, a 2027 e-commerce undergraduate at China University of Mining and Technology. I focus on AI product application, product operations, data-driven operations and business analysis: using data and structured thinking to understand a problem, then building a prototype that makes the answer tangible.',
+    lead: 'I am Corriorza, a 2027 e-commerce undergraduate at China University of Mining and Technology. I focus on AI product application, data analysis, product operations, data-driven operations and business analysis: using data and structured thinking to understand a problem, then building a prototype that makes the answer tangible.',
     heroPrimary: 'View selected work',
     heroSecondary: 'See how I work',
     dossierLabel: 'CANDIDATE DOSSIER / 2027',
@@ -40,7 +40,7 @@ export default {
     dossierName: 'Corriorza',
     dossierSub: 'AZ · E-COMMERCE · BACHELOR',
     primaryLabel: 'Primary track',
-    primaryValue: 'AI Product Application / Product Operations / Data-Driven Operations',
+    primaryValue: 'AI Product Application / Data Analysis / Product Operations / Data-Driven Operations',
     secondaryLabel: 'Secondary track',
     secondaryValue: 'Business Analysis',
     citiesLabel: 'Preferred cities',
@@ -64,7 +64,7 @@ export default {
     toolsLabel: 'Toolkit',
     toolsValue: 'Python · pandas · scikit-learn · Excel · SPSS · Vue 3',
     ctaEyebrow: 'OPEN TO OPPORTUNITIES',
-    ctaHeading: 'Looking for opportunities in AI product application, product operations, data-driven operations or business analysis.',
+    ctaHeading: 'Looking for opportunities in AI product application, data analysis, product operations, data-driven operations or business analysis.',
     ctaText: 'If you are hiring for an internship or graduate role in Nanjing, Suzhou, Wuxi, Changzhou, Shanghai, Hangzhou, Jinan or Yangzhou, I would be glad to talk.',
     ctaPrimary: 'Get in touch',
     ctaSecondary: 'View all projects',
@@ -100,10 +100,10 @@ export default {
     focusEyebrow: 'DIRECTION / 求职方向',
     focusHeading: 'Two adjacent tracks, one shared foundation.',
     primaryLabel: 'Primary',
-    primaryTitle: 'AI Product Application / Product Operations / Data-Driven Operations',
+    primaryTitle: 'AI Product Application / Data Analysis / Product Operations / Data-Driven Operations',
     primaryDesc:
-      'Use data and a user perspective to understand the business, map flows, metrics and operational actions, then use AI to move ideas into demonstrable prototypes and iterate on feedback.',
-    primaryProof: 'Representative evidence: QHJ product and architecture practice; live lottery mini-program',
+      'Understand the business through data and users: analyse and model with Python and Excel, map flows, metrics and operational actions, and use AI to move ideas into demonstrable prototypes.',
+    primaryProof: 'Representative evidence: hydrogen price forecasting; QHJ product and architecture practice; live lottery mini-program',
     secondaryLabel: 'Secondary',
     secondaryTitle: 'Business Analysis',
     secondaryDesc:
@@ -118,9 +118,9 @@ export default {
     matrix: {
       analysis: {
         no: '01',
-        capability: 'Business & data analysis',
+        capability: 'Data & business analysis',
         desc: 'Turn a business question into measurable metrics and hypotheses; clean data, describe patterns, run model experiments and explain the result.',
-        tools: 'Python · pandas · scikit-learn · SPSS · Excel',
+        tools: 'Python · pandas · scikit-learn · SQL · Excel · SPSS',
         evidence: 'Hydrogen price forecasting →',
       },
       business: {
@@ -161,7 +161,7 @@ export default {
   contact: {
     eyebrow: 'CONTACT / 联系我',
     title: 'If the direction fits, send me a message.',
-    deck: 'I am mainly looking for internships or graduate roles in AI product application, product operations, data-driven operations and business analysis. If you have a relevant role or team, feel free to write.',
+    deck: 'I am mainly looking for internships or graduate roles in AI product application, data analysis, product operations, data-driven operations and business analysis. If you have a relevant role or team, feel free to write.',
     infoHeading: 'Contact details',
     directEmail: 'Email me directly at',
     emailTip: 'If convenient, feel free to share a short note about the role or team, or the question you have in mind, and a time that suits you for a chat.',
@@ -219,7 +219,7 @@ export default {
     campusVolunteerDesc: 'Liaised with Guinean international students to confirm arrival times and venue, helped carry their materials, coordinated with classmates also looking after the Guinea group, and supported on-site tasks including stamping and food distribution.',
     focusHeading: 'Where I am focusing',
     focusItems: [
-      'AI product application / product operations / data-driven operations',
+      'AI product application / data analysis / product operations / data-driven operations',
       'Business analysis / business analyst',
     ],
   },
