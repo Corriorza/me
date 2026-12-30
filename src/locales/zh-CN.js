@@ -221,6 +221,8 @@ export default {
       'AI 产品应用 / 数据分析 / 产品运营 / 数据化运营',
       '商业分析 / 业务分析',
     ],
+    motionLine1: '方向匹配的话，',
+    motionLine2: '欢迎来信。',
   },
   guestbook: {
     eyebrow: 'GUESTBOOK / 留言板',

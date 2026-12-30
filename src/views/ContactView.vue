@@ -5,7 +5,6 @@ import { useThemeStore } from '@/stores/theme'
 import Magnet from '@/components/vue-bits/Magnet/Magnet.vue'
 import RippleGrid from '@/components/vue-bits/RippleGrid/RippleGrid.vue'
 import ShinyText from '@/components/vue-bits/ShinyText/ShinyText.vue'
-import SplitText from '@/components/vue-bits/SplitText/SplitText.vue'
 import SpotlightCard from '@/components/vue-bits/SpotlightCard/SpotlightCard.vue'
 import GuestbookSection from '@/components/GuestbookSection.vue'
 
@@ -97,18 +96,39 @@ onBeforeUnmount(() => window.clearTimeout(copyTimer))
         :click-ripple="false"
       />
     </div>
-    <header class="page-head">
-      <p class="eyebrow">{{ t('contact.eyebrow') }}</p>
-      <h1 :key="locale">
-        <SplitText
-          :text="t('contact.title')"
-          :split-type="locale === 'en' ? 'words' : 'chars'"
-          effect="blur"
-          :duration="0.72"
-          :stagger="24"
-        />
-      </h1>
-      <p class="page-head__deck">{{ t('contact.deck') }}</p>
+    <header class="contact-hero">
+      <div class="contact-hero__top">
+        <p class="eyebrow">{{ t('contact.eyebrow') }}</p>
+        <p class="contact-hero__edition">CORRIORZA / 2027</p>
+      </div>
+      <div class="contact-hero__rule" aria-hidden="true" />
+      <div class="contact-hero__main">
+        <div class="contact-hero__copy">
+          <h1 :key="locale" class="contact-hero__title">
+            <span class="contact-hero__line-wrap">
+              <span class="contact-hero__line-mask"><span class="contact-hero__line contact-hero__line--1">{{ t('contact.motionLine1') }}</span></span>
+            </span>
+            <span class="contact-hero__line-wrap">
+              <span class="contact-hero__line-mask"><span class="contact-hero__line contact-hero__line--2">{{ t('contact.motionLine2') }}</span></span>
+              <span class="contact-hero__underline" aria-hidden="true" />
+            </span>
+          </h1>
+          <p class="contact-hero__deck">{{ t('contact.deck') }}</p>
+        </div>
+        <div class="contact-hero__visual" aria-hidden="true">
+          <div class="contact-hero__envelope">
+            <svg viewBox="0 0 360 260">
+              <rect class="hr-stroke hr-env__body" x="30" y="30" width="300" height="200" rx="2" />
+              <path class="hr-stroke hr-env__flap" d="M30 30 L180 145 L330 30" />
+              <circle class="hr-stroke hr-status__ring" cx="180" cy="30" r="16" />
+              <circle class="hr-status__dot" cx="180" cy="30" r="6.5" />
+            </svg>
+          </div>
+          <svg class="contact-hero__arrow" viewBox="0 0 288 36">
+            <path class="hr-arrow__line" d="M0 18H288M264 0L288 18L264 36" />
+          </svg>
+        </div>
+      </div>
     </header>
 
     <div class="contact-layout">

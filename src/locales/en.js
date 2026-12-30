@@ -222,6 +222,8 @@ export default {
       'AI product application / data analysis / product operations / data-driven operations',
       'Business analysis / business analyst',
     ],
+    motionLine1: 'If the direction fits,',
+    motionLine2: 'send me a message.',
   },
   guestbook: {
     eyebrow: 'GUESTBOOK / 留言板',
